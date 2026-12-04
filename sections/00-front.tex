@@ -1,0 +1,87 @@
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[accent] (current page.north west) rectangle ([yshift=-5.6cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\bfseries\fontsize{30}{34}\selectfont,inner sep=0pt]
+    at ([xshift=2.05cm,yshift=-1.9cm]current page.north west) {TI-84 Plus CE Field Guide};
+  \node[anchor=north west,text=white,font=\sffamily\fontsize{14}{18}\selectfont,inner sep=0pt]
+    at ([xshift=2.05cm,yshift=-3.45cm]current page.north west) {Calculus 2 and Statistics};
+  \node[anchor=north west,text=white!85!accent,font=\sffamily\small,inner sep=0pt]
+    at ([xshift=2.05cm,yshift=-4.35cm]current page.north west)
+    {Settings, fast and reliable workflows, programs, and test-day routines};
+\end{tikzpicture}
+
+\vspace*{3.5cm}
+
+\begin{screens}[0.232\linewidth]{}
+\shot{boxplot-trace}{Modified boxplot with its outlier}\shotsep
+\shot{scatter-line}{Scatterplot with the least squares line}\shotsep
+\shot{shadenorm}{A normal probability, shaded}\shotsep
+\shot{calc-integral}{A definite integral on the graph}
+\end{screens}
+
+This guide turns a stock TI-84 Plus CE into a dependable tool for a second calculus course
+(integration and its applications) and a first statistics course (univariate and bivariate data,
+regression, probability distributions). It is a field guide, not a manual. It tells you which settings
+to choose, which keys to press, what the screen should show, and what you still have to write on paper.
+
+\subsection*{How to read it}
+
+\begin{tabularx}{\linewidth}{@{}L{4.1cm}Y@{}}
+\key{STAT}\quad\kenter\quad\kd & A key. Arrow keys are drawn as \ku\,\kd\,\kl\,\kr.\\
+\snd{LIST} & Press \knd, then the key that has \textsf{LIST} printed above it in blue (it is the \key{STAT} key).\\
+\alp{F2} & Press \kal, then the key that has \textsf{F2}, or a letter, printed above it in green.\\
+\tab{CALC} & A menu tab. Move between tabs with \kl{} and \kr.\\
+\mi{8:LinReg(a+bx)} & A menu item. Press the number in front of it (for a letter, \kal{} and then the letter), or arrow to it and press \kenter.\\
+\typ{-1\EE99} & Something you type. The small \typ{\EE} is \snd{EE} (on the comma key), and a leading minus is the \kneg{} key.\\
+\scrtext{r=0.9741143669} & What the screen shows.\\
+\end{tabularx}
+
+\textbf{Workflows are numbered by section}, so ``do Workflows 3.3 to 3.5'' is a complete instruction.
+The index on the next page lists all of them. Where two methods exist, a blue and purple pair of boxes gives the
+fastest one and the safer one. Red boxes are traps, green boxes are tips, purple boxes say what to write on
+paper, and amber boxes mark rules that differ between courses.
+
+\textbf{Every screen image is a real TI-84 Plus CE display}, captured pixel for pixel from the TI-84 Plus CE
+emulator at \url{ti84calc.com} while it ran the workflow printed beside it (an OS 5 build dated 2021).
+Menu numbers can move between OS versions. The names do not, so if a number disagrees with your screen, trust the name.
+
+\clearpage
+\subsection*{Which calculator this covers}
+
+The guide was written on the \textbf{TI-84 Plus CE}. Everything except the Python part of Section~\ref{sec:programs}
+applies unchanged to the TI-84 Plus CE Python and to the CE-T models sold outside North America. Most of it also works on the
+older TI-84 Plus and TI-84 Plus C Silver Edition, although menus are numbered differently in places and the screens look different.
+It does \emph{not} cover the TI-84 Evo, which replaced the CE in 2026: its home screen and menus are organised differently, and
+programs written for the CE do not transfer to it directly [S11]. Nor does it cover the TI-Nspire.
+
+\subsection*{The running examples}
+
+The same three data sets and one function are used throughout, so every number in the guide can be reproduced.
+The data are invented for the guide.
+
+{\tablefont
+\begin{tabularx}{\linewidth}{@{}L{2.0cm}Y@{}}
+\toprule
+\thd{Data set A} & Commute times, in minutes, of 15 students:\newline
+  \scrtext{12 15 18 20 21 22 24 25 26 28 30 31 33 36 58}\\
+\thd{Data set B} & Maximum temperature $x$ (\textdegree C) and cold drinks sold $y$ at a kiosk on 12 days:\newline
+  $x$: \scrtext{16 18 19 21 23 24 26 27 29 31 33 35}\newline
+  $y$: \scrtext{52 70 72 67 77 84 100 113 110 122 130 131}\\
+\thd{Data set C} & Size of a cell culture $y$ (thousands) after $t$ hours:\newline
+  $t$: \scrtext{0 1 2 3 4 5 6 7}\newline
+  $y$: \scrtext{2.1 3.0 4.6 6.8 10.3 15.2 23.1 34.5}\\
+\thd{Function $f$} & $f(x)=x^3-6x^2+9x+1$, with a local maximum at $(1,5)$, a local minimum at $(3,1)$ and a point of inflection at $(2,3)$.\\
+\bottomrule
+\end{tabularx}}
+
+\vfill
+{\sffamily\footnotesize\color{black!60}First edition, December 2026.\par}
+
+\clearpage
+{\hypersetup{linkcolor=black}
+\setcounter{tocdepth}{1}
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\vspace{1.2em}
+\tcblistof[\section*]{wfl}{Workflow index}
+}

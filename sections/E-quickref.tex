@@ -1,0 +1,89 @@
+\newsection{Quick reference}\label{app:quickref}
+
+\subsection{\texorpdfstring{$S_x$}{Sx} or \texorpdfstring{$\sigma_x$}{sigma-x}?}
+
+\begin{ftable}{The two standard deviations. Values are for data set A.\label{tab:sxsigma}}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}Y Y@{}}
+\toprule
+ & \thd{\scrtext{Sx}} & \thd{\scrtext{$\sigma$x}}\\
+\midrule
+Name & sample standard deviation & population standard deviation\\
+Formula & $\sqrt{\dfrac{\sum(x-\bar x)^2}{n-1}}$ & $\sqrt{\dfrac{\sum(x-\bar x)^2}{n}}$\\[6pt]
+Textbook symbol & $s$ & $\sigma$\\
+Use it when & the data are a sample and you are describing or estimating a larger population. This is the usual case in data analysis. & the data are the whole population, or the ``data'' are a probability distribution (Workflow~\ref{wf:drv}).\\
+Clues in the question & ``a sample of'', ``a survey of'', ``randomly selected'', ``estimate'' & ``all'', ``every'', ``the population'', ``the distribution of $X$''\\
+Data set A & 10.94009663 & 10.56913746\\
+Relationship & \multicolumn{2}{@{}l}{$S_x=\sigma_x\sqrt{n/(n-1)}$, so \scrtext{Sx} is always the larger and the gap closes as $n$ grows.}\\
+On the home screen & \scrtext{stdDev(L\textsubscript{1})} & \scrtext{$\surd$(mean((L\textsubscript{1}-mean(L\textsubscript{1}))\textsuperscript{2}))}\\
+Variance & \scrtext{Sx\textsuperscript{2}}, or \scrtext{variance(L\textsubscript{1})} & \scrtext{$\sigma$x\textsuperscript{2}}\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+If the question does not say and your course has no convention, use \scrtext{Sx} and say which one you used.
+
+\subsection{Calculator symbols and textbook symbols}
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}L{3.4cm}Y@{}}
+\toprule
+\thd{On the screen} & \thd{In your working} & \thd{Notes}\\
+\midrule
+\scrtext{$\bar{\mathtt{x}}$}, \scrtext{$\bar{\mathtt{y}}$} & $\bar x$, $\bar y$; or $\mu$, $E(X)$ & $\mu$ when the list is a population or a distribution.\\
+\scrtext{Sx}, \scrtext{Sy} & $s_x$, $s_y$ & \\
+\scrtext{$\sigma$x} & $\sigma$ & \\
+\scrtext{$\Sigma$x}, \scrtext{$\Sigma$x\textsuperscript{2}}, \scrtext{$\Sigma$xy} & $\sum x$, $\sum x^2$, $\sum xy$ & \\
+\scrtext{Med}, \scrtext{Q\textsubscript{1}}, \scrtext{Q\textsubscript{3}} & median, $Q_1$, $Q_3$ & $\text{IQR}=Q_3-Q_1$ is not shown; compute it.\\
+\scrtext{a}, \scrtext{b} in \scrtext{y=a+bx} & intercept $a$, slope $b$ & In \scrtext{y=ax+b} the roles are exchanged.\\
+\scrtext{r}, \scrtext{r\textsuperscript{2}} & $r$, $r^2$ & Quote $r^2$ as a percentage in a sentence.\\
+\scrtext{R\textsuperscript{2}} & $R^2$ & From \scrtext{QuadReg}; no $r$ is given.\\
+\scrtext{s} in \scrtext{LinRegTTest} & $s$, the standard deviation of the residuals & Not the same as \scrtext{Sx} or \scrtext{Sy}.\\
+\scrtext{RESID} & $e=y-\hat y$ & Belongs to the most recent regression.\\
+\scrtext{1\EE-6}, \scrtext{7.98\EE-4} & $1\times10^{-6}$, $7.98\times10^{-4}$ & Never write \scrtext{E} notation in an answer.\\
+\scrtext{normalcdf(}, \scrtext{binomcdf(} & $P(a<X<b)$, $P(X\le k)$ & Write the probability statement, not the command.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection{What goes where}
+
+\begin{ftable}{Argument order. In MathPrint the templates and wizards ask for these in the order shown.\label{tab:order}}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}Y@{}}
+\toprule
+\thd{Command} & \thd{Fields, in order}\\
+\midrule
+\scrtext{1-Var Stats} & List, FreqList\\
+\scrtext{2-Var Stats} & Xlist, Ylist, FreqList\\
+\scrtext{LinReg(a+bx)} & Xlist, Ylist, FreqList, Store RegEQ\\
+Stat plot & On, Type, Xlist, Ylist or Freq, Mark, Color\\
+\scrtext{binompdf(}, \scrtext{binomcdf(} & trials, p, x value\\
+\scrtext{invBinom(} & area, trials, p\\
+\scrtext{normalcdf(} & lower, upper, $\mu$, $\sigma$\\
+\scrtext{invNorm(} & area (to the left), $\mu$, $\sigma$, Tail\\
+\scrtext{ShadeNorm(} & lower, upper, $\mu$, $\sigma$, Color\\
+\scrtext{seq(} & Expr, Variable, start, end, step\\
+\scrtext{nDeriv(} template & variable, expression, value. Classic: expression, variable, value, step\\
+\scrtext{fnInt(} template & lower, upper, integrand, variable. Classic: expression, variable, lower, upper, tolerance\\
+\scrtext{$\Sigma$(} template & index, lower, upper, term\\
+\scrtext{Shade(} & lower function, upper function, left, right\\
+CALC \mi{3:minimum}, \mi{4:maximum}, \mi{2:zero} & left bound, right bound, guess\\
+CALC \mi{5:intersect} & first curve, second curve, guess\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection{What a reset changes}
+
+\begin{ftable}{Factory settings that differ from the ones this guide recommends.}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{3.2cm}Y@{}}
+\toprule
+\thd{Setting} & \thd{After a reset} & \thd{Put it back to}\\
+\midrule
+\scrtext{STAT DIAGNOSTICS} & \scrtext{OFF} & \scrtext{ON}\\
+Angle & \scrtext{RADIAN} (but \scrtext{DEGREE} after Press-to-Test with its default options) & what the paper needs\\
+List editor columns & \Lone{} to L\textsubscript{6} & nothing to do\\
+Lists, \key{Y=}, programs in RAM & gone & re-enter, ungroup or re-send\\
+Stat plots & all off & nothing to do\\
+\bottomrule
+\end{tabularx}
+\end{ftable}

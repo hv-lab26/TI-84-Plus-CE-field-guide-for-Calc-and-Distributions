@@ -1,0 +1,307 @@
+\newsection{Bivariate data and regression}\label{sec:bivariate}
+
+Two lists, one relationship. The order of work never changes: \textbf{plot, fit, check the residuals, then
+interpret}. The calculator will fit a straight line to anything, including data that are obviously curved, so the
+checking step is yours.
+
+Throughout this section data set B is in \Lone{} (temperature, the explanatory variable $x$) and \Ltwo{} (drinks sold,
+the response variable $y$). The variable you would use to make the prediction always goes in \scrtext{Xlist}.
+
+\subsection{Look first: the scatterplot}
+
+\begin{workflow}[label=wf:scatter]{Scatterplot}
+\begin{steps}
+\item \key{Y=}: clear or deselect any old functions. \snd{STAT PLOT} \mi{4:PlotsOff} \kenter{} turns off old plots.
+\item \snd{STAT PLOT} \mi{1:Plot1}. \scrtext{On} \kenter. \scrtext{Type:} the \textbf{first} icon.
+\item \scrtext{Xlist:} \snd{L1}. \scrtext{Ylist:} \snd{L2}. Choose a \scrtext{Mark} that is easy to see; the square is the clearest.
+\item \key{ZOOM} \mi{9:ZoomStat}.
+\item \key{WINDOW}: set \scrtext{Xscl=5} and \scrtext{Yscl=20} so that the axes have readable ticks (ZoomStat does not change the scales).
+\end{steps}
+\see{twelve points rising from lower left to upper right, in a roughly straight band.}
+\end{workflow}
+
+\begin{screens}{Data set B: the plot, then the summary statistics.\label{fig:scatter}}
+\shot{scatter}{The scatterplot after steps 4 and 5.}\shotsep
+\shot{twovar-1}{\scrtext{2-Var Stats}, first screen.}\shotsep
+\shot{twovar-2}{\scrtext{2-Var Stats}, after scrolling down.}
+\end{screens}
+
+\begin{writeit}[Describe the association]
+Before any calculation, write one sentence that covers \textbf{direction} (positive or negative), \textbf{form}
+(linear or curved) and \textbf{strength} (weak, moderate or strong), in context:
+``There is a strong, positive, linear association between maximum temperature and the number of cold drinks sold.''
+Mention any point that stands apart from the rest.
+\end{writeit}
+
+\subsection{2-Var Stats and the line by hand}
+
+\begin{workflow}[label=wf:twovar]{Means, standard deviations and sums for both variables}
+\begin{steps}
+\item \key{STAT} \kr{} \tab{CALC} \mi{2:2-Var Stats}.
+\item \scrtext{Xlist:} \snd{L1}. \scrtext{Ylist:} \snd{L2}. \scrtext{FreqList:} empty.
+\item \scrtext{Calculate} \kenter, then \kd{} to scroll.
+\end{steps}
+\see{$\bar x=25.16666667$, $S_x=6.087742279$, $n=12$, $\bar y=94$, $S_y=27.04205479$, $\Sigma xy=30152$.}
+\end{workflow}
+
+You rarely need this screen for its own sake. Its use is the formula method that many courses still examine:
+\begin{align*}
+b&=r\,\frac{S_y}{S_x}=0.9741143669\times\frac{27.04205479}{6.087742279}=4.327,\\
+a&=\bar y-b\,\bar x=94-4.327064595\times 25.16666667=-14.898 .
+\end{align*}
+The value of $r$ comes from the regression in the next workflow. The two answers agree with the calculator's
+line to every digit, which makes this a good check on a hand calculation.
+
+\subsection{The least squares line}
+
+\begin{workflow}[label=wf:linreg]{LinReg(a+bx): the shortest reliable key sequence}
+\begin{steps}
+\item \key{STAT} \kr{} \tab{CALC} \mi{8:LinReg(a+bx)}.
+\item \scrtext{Xlist:} \snd{L1}. \scrtext{Ylist:} \snd{L2}.
+\item \scrtext{FreqList:} empty. Press \key{CLEAR} if anything is there.
+\item \scrtext{Store RegEQ:} \key{VARS} \kr{} \tab{Y-VARS} \mi{1:Function\dots} \mi{1:Y\textsubscript{1}}. This copies the equation into \Yone{} for graphing and prediction.
+\item \scrtext{Calculate} \kenter.
+\item \key{GRAPH} to see the line through the points.
+\end{steps}
+\see{\scrtext{y=a+bx}, \scrtext{a=-14.89779231}, \scrtext{b=4.327064595}, \scrtext{r\textsuperscript{2}=0.9488987999}, \scrtext{r=0.9741143669}.}
+\end{workflow}
+
+\begin{screens}{The regression for data set B.\label{fig:linreg}}
+\shot{linreg-wizard-ok}{The wizard, filled in correctly.}\shotsep
+\shot{linreg-out}{The result. Copy the form \scrtext{y=a+bx} first, then the numbers.}\shotsep
+\shot{scatter-line}{\key{GRAPH}: the line stored in \Yone.}
+\end{screens}
+
+\begin{trap}[Trap: no r on the screen]
+If the result stops after \scrtext{b=}, Stat Diagnostics is off. Turn it on in \key{MODE} (Workflow~\ref{wf:mode}) and run the
+regression again. A reset turns it off, so this is the first thing to check on test day.
+\end{trap}
+
+\begin{trap}[Trap: two things the wizard does and does not remember]
+The wizard \emph{remembers} \scrtext{Xlist}, \scrtext{Ylist} and \scrtext{FreqList} from its last use, even from a different command.
+In Figure~\ref{fig:stale} it has opened with a frequency list left over from Workflow~\ref{wf:onevarfreq}, and
+\scrtext{Calculate} gives \scrtext{ERROR: DIMENSION MISMATCH}. Read all three list fields before you press \kenter.
+
+The wizard does \emph{not} remember \scrtext{Store RegEQ}. If you leave that field empty, the regression still works but
+\Yone{} keeps whatever it held before, and the line on the graph is the wrong one or missing. Fill it in every time.
+\end{trap}
+
+\begin{screens}[0.31\linewidth]{A stale wizard and its error.\label{fig:stale}}
+\shot{linreg-wizard-stale}{Lists left over from an earlier calculation.}\shotsep
+\shot{err-dim-mismatch-goto}{The result. \mi{2:Goto} returns to the wizard so you can correct the fields.}
+\end{screens}
+
+\subsubsection{LinReg(ax+b) or LinReg(a+bx)?}
+
+The \tab{CALC} menu has the same regression twice. \mi{4:LinReg(ax+b)} and \mi{8:LinReg(a+bx)} fit the identical
+line and report the same $r$. The only difference is which letter is the slope.
+
+\begin{screens}[0.31\linewidth]{The same line, with the letters exchanged.\label{fig:axb}}
+\shot{linreg-out}{\mi{8:LinReg(a+bx)}: \scrtext{b} is the slope.}\shotsep
+\shot{linreg-axb-out}{\mi{4:LinReg(ax+b)}: \scrtext{a} is the slope.}
+\end{screens}
+
+\dothis{Use \mi{8:LinReg(a+bx)} for statistics. Textbooks and formula sheets write the least squares line as
+$\hat y=a+bx$, so the calculator's \scrtext{a} and \scrtext{b} match the symbols in your working.}
+{Mix the two. Students who use item 4 one day and item 8 the next eventually report the intercept as the slope.
+Whichever you use, read the first line of the output before copying anything.}
+
+\subsection{Residuals}\label{sec:residuals}
+
+A residual is \emph{observed minus predicted}, $e=y-\hat y$. After every regression the calculator stores the residuals
+in a list called \scrtext{RESID}, which you reach through \snd{LIST} \tab{NAMES}.
+
+\begin{workflow}[label=wf:residplot]{Residual plot}
+\begin{steps}
+\item Run the regression first (Workflow~\ref{wf:linreg}). \scrtext{RESID} always belongs to the most recent regression.
+\item \snd{STAT PLOT} \mi{1:Plot1}: \scrtext{Off}. Otherwise ZoomStat fits both plots and the residuals are squashed flat.
+\item \snd{STAT PLOT} \mi{2:Plot2}: \scrtext{On}, first icon, \scrtext{Xlist:} \snd{L1}.
+\item \scrtext{Ylist:} \snd{LIST}, choose \scrtext{RESID}, and press \kenter{} to confirm the field. If you leave the field any other way, the entry is discarded.
+\item Turn the line off: \key{Y=}, move the cursor onto the \scrtext{=} sign of \Yone{} and press \kenter{} so that it is no longer highlighted.
+\item \key{ZOOM} \mi{9:ZoomStat}.
+\end{steps}
+\see{points scattered above and below the axis with no pattern (Figure~\ref{fig:resid}, middle screen).}
+\end{workflow}
+
+\begin{screens}{Residual plots.\label{fig:resid}}
+\shot{plot-resid-setup}{Plot2 with \scrtext{RESID} as the Ylist.}\shotsep
+\shot{resid-good}{Data set B: no pattern. A line is appropriate.}\shotsep
+\shot{resid-bad}{A line fitted to data set C: a clear curve. A line is not appropriate.}
+\end{screens}
+
+\begin{ftable}{Residual analysis checklist.\label{tab:residcheck}}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}
+\toprule
+\thd{What the plot shows} & \thd{What to conclude and write}\\
+\midrule
+Random scatter about zero & The linear model is appropriate. Say so, and give the reason: ``the residual plot shows no pattern''.\\
+A curve (U shape or arch) & The relationship is not linear. Try a different model (Section~\ref{sec:models}) or transform a variable.\\
+A fan that widens or narrows & The scatter about the line is not constant, so predictions are less reliable where the fan is wide.\\
+One point far from zero & A possible outlier. Identify it with \key{TRACE}, check that it was typed correctly, and comment on it.\\
+All residuals tiny & Compare them with the size of $y$. A residual of 11 matters when $y$ is about 100, and would not if $y$ were about 10\,000.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+Useful one-line calculations with the residual list, all on the home screen. Paste the name from \snd{LIST} \tab{NAMES} every time; it appears with a small \scrtext{{\scriptsize L}} in front. Typing the letters R, E, S, I, D yourself gives the product of five unrelated variables.
+
+{\tablefont
+\begin{longtable}{@{}L{6.1cm}L{10.2cm}@{}}
+\toprule
+\thd{Type} & \thd{Result for data set B}\\
+\midrule
+\endhead
+\snd{LIST} \scrtext{RESID} \ksto{} \snd{L3} \kenter & Copies the residuals into \Lthree{} so that you can read them in the list editor: $-2.335$, $7.011$, $4.684$, \dots\\
+\scrtext{sum(\LRESID)} & Zero apart from rounding, always. It is a check, not evidence that the line fits.\\
+\scrtext{max(abs(\LRESID))} & $11.06704824$, the largest residual in size. It belongs to the day with $x=27$, $y=113$.\\
+\scrtext{$\surd$(sum(\LRESID\textsuperscript{2})/(dim(L\textsubscript{1})-2))} & $6.411380927$, the standard deviation of the residuals $s$: the typical distance of a point from the line, in units of $y$.\\
+\bottomrule
+\end{longtable}}
+
+\fastsafe{For $s$ without typing a formula: \key{STAT} \kl{} \tab{TESTS} \mi{F:LinRegTTest}, same lists, \scrtext{Calculate}.
+Scroll down to the line \scrtext{s=6.411380927}. The same screen repeats \scrtext{a}, \scrtext{b}, \scrtext{r\textsuperscript{2}} and \scrtext{r}.}
+{Work one residual by hand to show that you know what it is:
+$\hat y=-14.898+4.327(27)=101.93$, so $e=113-101.93=11.07$. Then use the list for the rest.}
+
+\begin{screens}[0.31\linewidth]{LinRegTTest reports the residual standard deviation directly.}
+\shot{linregttest-wizard}{The wizard. The alternative chosen does not affect \scrtext{s}.}\shotsep
+\shot{linregttest-out}{The lower half of the output.}
+\end{screens}
+
+\subsection{Interpreting the numbers in context}
+
+\begin{ftable}{Sentences that earn the interpretation marks (data set B).\label{tab:interpret}}
+\begin{tabularx}{\linewidth}{@{}L{2.7cm}Y@{}}
+\toprule
+\thd{Quantity} & \thd{What to write}\\
+\midrule
+Equation & $\text{drinks sold}=-14.9+4.33\times\text{maximum temperature}$. Use the variable names, not $x$ and $y$, and round only here.\\
+Slope $b=4.33$ & ``On average, the number of drinks sold increases by about 4.3 for each increase of 1\textdegree C in maximum temperature.''\\
+Intercept $a=-14.9$ & ``The model predicts $-14.9$ drinks at 0\textdegree C. This has no practical meaning: 0\textdegree C is far below the temperatures observed and sales cannot be negative.''\\
+$r=0.974$ & ``There is a strong positive linear association between maximum temperature and drinks sold.''\\
+$r^2=0.949$ & ``About 94.9\% of the variation in the number of drinks sold is explained by the variation in maximum temperature.''\\
+$s=6.4$ & ``Predictions from the line are typically out by about 6 drinks.''\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{course}[Course note: how strong is strong?]
+Courses publish their own scales for describing $r$. A common one calls $|r|$ from 0.75 to 1 strong, 0.5 to 0.75 moderate,
+0.25 to 0.5 weak, and below 0.25 no association. Use the scale in your own course notes, and never describe strength from
+$r$ alone when the scatterplot is curved. A high $r$ also says nothing about cause: hot days and drink sales are linked here
+because of how the data arose, not because the calculator found a mechanism.
+\end{course}
+
+\subsection{Prediction: interpolation and extrapolation}
+
+\begin{workflow}[label=wf:predict]{Predict from the stored line}
+\begin{steps}
+\item Make sure the regression was stored in \Yone{} (Workflow~\ref{wf:linreg}, step 4).
+\item On the home screen: \alp{F4} \kenter{} pastes \Yone. Then type \typ{(30)} \kenter.
+\item For several values at once: \Yone\typ{(\{20,25,30\})} \kenter.
+\end{steps}
+\see{\Yone\scrtext{(30)} gives $114.91$, so about 115 drinks at 30\textdegree C.}
+\end{workflow}
+
+\begin{ftable}{The same key presses, three very different answers.\label{tab:extrap}}
+\begin{tabularx}{\linewidth}{@{}L{1.8cm}L{2.1cm}L{2.6cm}Y@{}}
+\toprule
+\thd{$x$} & \thd{\Yone$(x)$} & \thd{Kind} & \thd{Comment to write}\\
+\midrule
+30 & 114.9 & interpolation & Inside the data (16 to 35\textdegree C) and the fit is strong, so the prediction is reliable.\\
+45 & 179.8 & extrapolation & Well above the highest temperature observed. The linear pattern may not continue, so the prediction is unreliable.\\
+0 & $-14.9$ & extrapolation & Far below the data, and impossible. This is the intercept, and it shows why extrapolation fails.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+To go the other way and find the temperature at which 100 drinks are predicted, solve $100=a+bx$ by hand:
+$x=(100+14.898)/4.327=26.6$\textdegree C. Predicting $x$ from $y$ with a line fitted for $y$ on $x$ is acceptable for a
+rough answer but is not what the line was built for, so say so if the question asks for a comment.
+
+\subsection{When a line is not enough}\label{sec:models}
+
+Data set C (cell culture size against time) shows what the calculator does with curved data and how to respond.
+Enter $t$ in \Lone{} and $y$ in \Ltwo. If you still need data set B, copy it first:
+\scrtext{L\textsubscript{1}$\rightarrow$L\textsubscript{5}} and \scrtext{L\textsubscript{2}$\rightarrow$L\textsubscript{6}}.
+
+\begin{screens}{A straight line fitted to data set C.\label{fig:curve}}
+\shot{curve-linreg-out}{$r=0.93$ looks respectable.}\shotsep
+\shot{curve-scatter-line}{The plot disagrees: the points bend away from the line at both ends.}\shotsep
+\shot{resid-bad}{The residual plot settles it.}
+\end{screens}
+
+\begin{trap}[Trap: a high r is not proof of a line]
+The linear fit to data set C has $r^2=0.868$, and the calculator reports it without complaint. The residuals run
+positive, negative, positive: a curve. Always look at the residual plot before quoting $r$.
+\end{trap}
+
+\begin{workflow}[label=wf:expreg]{Fit and compare another model}
+\begin{steps}
+\item \key{STAT} \kr{} \tab{CALC} \mi{0:ExpReg}. Fill in the wizard as for LinReg, but store the equation in \Ytwo{} so that both fits stay available.
+\item \scrtext{Calculate} \kenter. Record the model form from the first line: \scrtext{y=a*b\textasciicircum{}x}.
+\item \key{GRAPH} with \scrtext{Plot1} on to see both curves against the data.
+\item Redraw the residual plot (Workflow~\ref{wf:residplot}, steps 2 to 6, turning \Ytwo{} off as well). \scrtext{RESID} now holds the residuals of the exponential model, in the original units of $y$.
+\end{steps}
+\see{\scrtext{a=2.052130565}, \scrtext{b=1.495384349}, \scrtext{r\textsuperscript{2}=0.9998072481}, and residuals with no pattern.}
+\end{workflow}
+
+\begin{screens}[0.232\linewidth]{The exponential model for data set C.\label{fig:expreg}}
+\shot{expreg-out}{The result.}\shotsep
+\shot{yeq-two-fits}{Both equations, stored at full precision.}\shotsep
+\shot{exp-fit}{The line and the curve.}\shotsep
+\shot{resid-exp}{Residuals of the curve.}
+\end{screens}
+
+\begin{writeit}
+``$y=2.05\times 1.495^{\,t}$. The culture starts at about 2.05 thousand cells and grows by a factor of about 1.5 each hour,
+that is by about 50\% per hour. The residual plot for the exponential model shows no clear pattern, unlike that of the linear
+model, so the exponential model is the better description.''
+\end{writeit}
+
+\begin{ftable}{The regression models you are likely to need. All are under \key{STAT} \tab{CALC}.\label{tab:models}}
+\begin{tabularx}{\linewidth}{@{}L{2.7cm}L{2.5cm}L{3.3cm}Y@{}}
+\toprule
+\thd{Menu item} & \thd{Model} & \thd{Linear form} & \thd{Notes}\\
+\midrule
+\mi{8:LinReg(a+bx)} & $y=a+bx$ & already linear & Reports $r$ and $r^2$.\\
+\mi{5:QuadReg} & $y=ax^2+bx+c$ & none & Reports $R^2$ only. For data set C, $R^2=0.9925$.\\
+\mi{9:LnReg} & $y=a+b\ln x$ & $y$ against $\ln x$ & Every $x$ must be positive.\\
+\mi{0:ExpReg} & $y=a\,b^{x}$ & $\ln y$ against $x$ & Every $y$ must be positive. $b$ is the growth factor per unit of $x$.\\
+\mi{A:PwrReg} & $y=a\,x^{b}$ & $\ln y$ against $\ln x$ & Every $x$ and $y$ must be positive.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{trap}[Trap: models with logarithms need positive data]
+Data set C starts at $t=0$. \scrtext{LnReg} on it stops with \scrtext{ERROR: DOMAIN}, because $\ln 0$ does not exist, and
+\scrtext{PwrReg} fails for the same reason. Nothing is wrong with the calculator. Those two models cannot be fitted to data that
+contain $x=0$.
+\end{trap}
+
+\dothis{Choose between models with three pieces of evidence: the shape of the scatterplot, the residual plot of each
+candidate, and whether the model makes sense for the situation (unrestricted growth is exponential; an area against a
+length is a power law).}
+{Pick the model with the largest $r^2$. For \scrtext{ExpReg}, \scrtext{LnReg} and \scrtext{PwrReg} the calculator computes $r^2$ on the
+transformed (logarithmic) scale, so it is not directly comparable with the $R^2$ of \scrtext{QuadReg}. With enough terms
+a polynomial fits anything and predicts nothing.}
+
+\subsubsection{The transformation method}
+
+Many courses want the curve straightened with a logarithm and then fitted with an ordinary line, because the
+working shows why the model is exponential. The calculator does it in two lines:
+
+\begin{steps}
+\item \key{LOG} \snd{L2} \key{)} \ksto{} \snd{L3} \kenter{} stores $\log_{10}y$ in \Lthree.
+\item \scrtext{LinReg(a+bx)} with \scrtext{Xlist:L\textsubscript{1}} and \scrtext{Ylist:L\textsubscript{3}}.
+\end{steps}
+
+The result is $\log_{10}y=0.3122+0.1748\,t$ with $r=0.9999$, and a residual plot without a pattern. Undoing the
+logarithm gives $y=10^{0.3122}\times(10^{0.1748})^{t}=2.05\times1.495^{\,t}$, the same model that \scrtext{ExpReg} found.
+\scrtext{ExpReg} is this calculation done for you, which is also why its $r$ is the correlation of the transformed data.
+
+\begin{trap}[Trap: extrapolating a curve]
+At $t=8$ hours the three models fitted here predict 31.9 (line), 44.1 (quadratic) and 51.3 (exponential) thousand
+cells. They agree closely inside the data and disagree badly one step outside it. An extrapolation is only as good
+as the reason for believing the model.
+\end{trap}

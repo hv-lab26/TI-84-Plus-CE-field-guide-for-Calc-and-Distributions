@@ -1,0 +1,11 @@
+LinReg(a+bx) L₁,L₂,Y₁
+dim(L₁)→N
+√(sum(ʟRESID²)/(N-2))→S
+0→C
+For(K,2,N)
+C+(ʟRESID(K)*ʟRESID(K-1)<0)→C
+End
+ClrHome
+Disp "RESIDUAL SD",S
+Disp "LARGEST RESIDUAL",max(abs(ʟRESID))
+Disp "SIGN CHANGES",C

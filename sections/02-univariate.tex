@@ -1,0 +1,296 @@
+\newsection{Univariate data}\label{sec:univariate}
+
+One list of numbers, described by its centre, its spread and its shape. The calculator does all of the arithmetic.
+Your marks come from entering the data correctly, choosing the right standard deviation, and writing the
+conclusions that the screen cannot write for you.
+
+\subsection{Getting data into lists}
+
+\begin{workflow}[label=wf:enter]{Enter a data set in the list editor}
+\begin{steps}
+\item \key{STAT} \mi{1:Edit\dots}. If a column you need is missing, leave with \snd{QUIT} and run \key{STAT} \mi{5:SetUpEditor} \kenter.
+\item Clear old data: \ku{} onto the name \Lone, then \key{CLEAR} \kenter. Never use \key{DEL} here; it removes the column.
+\item Type each value followed by \kenter. For data set A: \typ{12} \kenter{} \typ{15} \kenter{} \dots{} \typ{58} \kenter.
+\item Check the count. After the last value the bottom line reads \scrtext{L\textsubscript{1}(16)=}, so 15 values are stored.
+\item Fix a mistake by arrowing onto it and typing the correct value. \key{DEL} removes one entry and \snd{INS} opens a gap above the cursor.
+\end{steps}
+\end{workflow}
+
+\begin{screens}{Three views of the same lists.\label{fig:lists}}
+\shot{stat-edit-menu}{\key{STAT}: the editor, sorting and clearing commands.}\shotsep
+\shot{list-editor}{Data set A in \Lone{} and a frequency table in \Ltwo{} (values) and \Lthree{} (frequencies).}\shotsep
+\shot{lists-home}{The same lists typed on the home screen with braces and \ksto.}
+\end{screens}
+
+\fastsafe{On the home screen, type the list in braces and store it:
+\snd{\{} \typ{0,1,2,3,4,5} \snd{\}} \ksto{} \snd{L2} \kenter. The braces are on the two bracket keys.
+Fast for short lists, and the whole entry stays visible for checking.}
+{The list editor. You see every value in its own row, the row counter tells you how many you have typed,
+and a wrong entry is easy to spot against the question paper.}
+
+\subsubsection{Frequency tables}
+
+When the data come as a table of values and frequencies, enter the \emph{values} in one list and the
+\emph{frequencies} in another, row by row. The running example is the number of siblings of 30 students:
+
+\begin{center}\tablefont
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Siblings $x$ (in \Ltwo) & 0 & 1 & 2 & 3 & 4 & 5\\
+Frequency $f$ (in \Lthree) & 3 & 7 & 9 & 6 & 3 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two lists must have the same length. For grouped data, put the class midpoints in the values list.
+
+\subsection{1-Var Stats, line by line}
+
+\begin{workflow}[label=wf:onevar]{Summary statistics for a list}
+\begin{steps}
+\item \key{STAT} \kr{} \tab{CALC} \mi{1:1-Var Stats}.
+\item \scrtext{List:} if it does not already show \scrtext{L\textsubscript{1}}, press \key{CLEAR} and then \snd{L1}.
+\item \scrtext{FreqList:} must be empty for raw data. If anything is there, press \key{CLEAR}.
+\item \kd{} to \scrtext{Calculate}, then \kenter.
+\item Press \kd{} several times to see the lines below \scrtext{minX}. The arrow in front of \scrtext{Q\textsubscript{1}} means there is more.
+\end{steps}
+\see{for data set A, the two screens of Figure~\ref{fig:onevar}.}
+\end{workflow}
+
+\begin{screens}{1-Var Stats for data set A.\label{fig:onevar}}
+\shot{onevar-wizard}{The wizard. Check both fields every time.}\shotsep
+\shot{onevar-out1}{The first screen of results.}\shotsep
+\shot{onevar-out2}{After scrolling down.}
+\end{screens}
+
+\begin{ftable}{Every line of the 1-Var Stats screen (values for data set A).\label{tab:onevar}}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}L{2.5cm}Y@{}}
+\toprule
+\thd{Line} & \thd{Name} & \thd{What it is and when you need it}\\
+\midrule
+\scrtext{$\bar{\mathtt{x}}$=26.6} & mean & The sum divided by $n$. Pulled towards outliers.\\
+\scrtext{$\Sigma$x=399} & sum & Check it against a quick mental estimate to catch a mistyped value.\\
+\scrtext{$\Sigma$x\textsuperscript{2}=12289} & sum of squares & Needed only when a question asks for a variance ``by formula''.\\
+\scrtext{Sx=10.94009663} & sample standard deviation & Divides by $n-1$. Use it when the data are a sample from a larger population. This is the usual case.\\
+\scrtext{$\sigma$x=10.56913746} & population standard deviation & Divides by $n$. Use it when the list is the entire population, or for a probability distribution (Section~\ref{sec:probability}).\\
+\scrtext{n=15} & number of values & If this is not the number you expect, the data or the frequency list are wrong. Stop and fix them.\\
+\scrtext{minX=12} & minimum & \\
+\scrtext{Q\textsubscript{1}=20} & lower quartile & The median of the lower half of the data.\\
+\scrtext{Med=25} & median & Not affected by outliers. Compare it with the mean to judge skew.\\
+\scrtext{Q\textsubscript{3}=31} & upper quartile & The median of the upper half of the data.\\
+\scrtext{maxX=58} & maximum & \\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\dothis{Decide between \sx{} and \sigx{} before you look at the screen, from the wording of the question:
+``a sample of 15 students'' means \sx; ``all 15 members of the team'' means \sigx.}
+{Copy whichever number is larger, or whichever comes first. The two differ by a factor of $\sqrt{n/(n-1)}$,
+which is $3.5\%$ here and enough to lose the mark.}
+
+\begin{course}[Course note: quartiles]
+The TI-84 Plus CE finds \scrtext{Q\textsubscript{1}} and \scrtext{Q\textsubscript{3}} as the medians of the lower and upper halves,
+leaving the median itself out when $n$ is odd. For data set A the lower half is \scrtext{12 15 18 20 21 22 24}, so
+$Q_1=20$. Most school and foundation courses use this method, but spreadsheets and statistics packages often
+use others, so a quartile from Excel or R can differ slightly from the calculator's.
+\end{course}
+
+\begin{tip}[Variance]
+There is no variance line. Square the standard deviation: \key{VARS} \mi{5:Statistics\dots} \mi{3:Sx} \key{x\textsuperscript{2}} \kenter{}
+gives $119.6857143$ for data set A. Do not retype the rounded value and square that.
+\end{tip}
+
+\subsubsection{With a frequency list}
+
+\begin{workflow}[label=wf:onevarfreq]{Summary statistics for a frequency table}
+\begin{steps}
+\item \key{STAT} \kr{} \tab{CALC} \mi{1:1-Var Stats}.
+\item \scrtext{List:} \key{CLEAR} \snd{L2} (the values). \kd{} to \scrtext{FreqList:} and press \snd{L3} (the frequencies).
+\item \scrtext{Calculate} \kenter.
+\item Check that \scrtext{n} equals the total frequency. Here \scrtext{n=30}.
+\end{steps}
+\see{\scrtext{$\bar{\mathtt{x}}$=2.166666667}, \scrtext{Sx=1.366680684}, \scrtext{$\sigma$x=1.343709625}, \scrtext{n=30}.}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{1-Var Stats for the siblings table.}
+\shot{onevar-freq-wizard}{Values in \scrtext{List}, frequencies in \scrtext{FreqList}.}\shotsep
+\shot{onevar-freq}{$n$ is the sum of the frequencies, not the number of rows.}
+\end{screens}
+
+\begin{trap}[Trap: the wizard remembers]
+The wizard keeps the lists from the last time it was used. After the frequency calculation above, the next
+\scrtext{1-Var Stats} opens with \scrtext{FreqList:L\textsubscript{3}} already filled in. If the new list has a different length you get
+\scrtext{ERROR: DIMENSION MISMATCH}. If it happens to have the same length you get no error at all, only wrong answers.
+Look at \scrtext{FreqList} every time and press \key{CLEAR} on it when the data are raw.
+\end{trap}
+
+\fastsafe{One value only: \snd{LIST} \kl{} \tab{MATH} has \mi{3:mean(}, \mi{4:median(} and \mi{7:stdDev(}.
+\scrtext{mean(L\textsubscript{1})} \kenter{} on the home screen answers in one line. \scrtext{stdDev(} is the sample
+standard deviation \sx. With a frequency list, write \scrtext{mean(L\textsubscript{2},L\textsubscript{3})}.}
+{\scrtext{1-Var Stats}. You get every statistic at once, and \scrtext{n} and \scrtext{$\Sigma$x} are there as checks
+that the data went in correctly.}
+
+\subsection{Five-number summary, IQR and outliers}
+
+After any \scrtext{1-Var Stats}, the results stay in memory as variables. Pasting them from \key{VARS} is faster and safer than retyping rounded values.
+
+\begin{workflow}[label=wf:fences,unbreakable]{IQR and outlier fences from the stored statistics}
+\begin{steps}
+\item Run Workflow~\ref{wf:onevar} first.
+\item On the home screen: \key{VARS} \mi{5:Statistics\dots} \kl{} \tab{PTS} \mi{9:Q\textsubscript{3}} \key{--}
+      \key{VARS} \mi{5:Statistics\dots} \kl{} \tab{PTS} \mi{7:Q\textsubscript{1}} \ksto{} \alp{I} \kenter. This stores the IQR in \scrtext{I}.
+\item Lower fence: \scrtext{Q\textsubscript{1}-1.5I} \kenter. Upper fence: \scrtext{Q\textsubscript{3}+1.5I} \kenter.
+\item Compare \scrtext{minX} and \scrtext{maxX} with the fences, then look in the sorted list for any other values outside them.
+\end{steps}
+\see{for data set A: $\text{IQR}=11$, lower fence $3.5$, upper fence $47.5$. Only 58 lies outside.}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{Where the stored statistics live: \key{VARS} \mi{5:Statistics\dots}}
+\shot{vars-stats-xy}{\tab{XY}: $n$, means, standard deviations, minimum and maximum.}\shotsep
+\shot{vars-stats-pts}{\tab{PTS}: the quartiles and the median. One press of \kl{} from \tab{XY} gets here.}
+\end{screens}
+
+\begin{writeit}
+The calculator gives you numbers. The marks are for the test:
+\[
+Q_1-1.5\times\text{IQR}=20-1.5(11)=3.5,\qquad Q_3+1.5\times\text{IQR}=31+1.5(11)=47.5 .
+\]
+``$58>47.5$, so 58 minutes is an outlier. There are no values below $3.5$.''
+\end{writeit}
+
+Program \scrtext{FIVENUM} in Section~\ref{sec:programs} does all of this in one step and lists the outliers.
+
+\subsection{Boxplots}
+
+\begin{workflow}[label=wf:boxplot]{Modified boxplot with outliers}
+\begin{steps}
+\item \snd{STAT PLOT} \mi{1:Plot1}. Put the cursor on \scrtext{On} and press \kenter.
+\item \scrtext{Type:} arrow to the \textbf{fourth} icon, the boxplot with separate dots, and press \kenter.
+\item \scrtext{Xlist:} \snd{L1}. \scrtext{Freq:} \typ{1} (or the frequency list). Choose a \scrtext{Mark} for outliers and a \scrtext{Color}.
+\item \key{ZOOM} \mi{9:ZoomStat}.
+\item \key{TRACE}, then \kl{} and \kr{} to step through \scrtext{minX}, \scrtext{Q\textsubscript{1}}, \scrtext{Med}, \scrtext{Q\textsubscript{3}}, the whisker ends and each outlier.
+\end{steps}
+\see{the box from 20 to 31 with the median line at 25, a right whisker that stops at 36, and a separate mark at 58.}
+\end{workflow}
+
+\begin{screens}{The boxplot of data set A.\label{fig:boxplot}}
+\shot{plot-box-setup}{Plot1 set to the modified boxplot (fourth icon).}\shotsep
+\shot{boxplot}{After ZoomStat. The row of ticks is the $x$-axis with \scrtext{Xscl=1}.}\shotsep
+\shot{boxplot-trace}{Tracing: the cursor is on the outlier.}
+\end{screens}
+
+\dothis{Use the \textbf{fourth} icon. It runs each whisker to the last value \emph{inside} the fences and plots the outliers
+separately, which is what a question about outliers wants. The right whisker ends at 36, the largest value below $47.5$,
+not at the fence itself.}
+{Use the fifth icon. It draws a plain boxplot whose whisker runs all the way to 58, so the outlier is hidden and
+the plot suggests a spread that most of the data do not have.}
+
+\begin{tip}[Tidy the axis and compare groups]
+ZoomStat leaves \scrtext{Xscl} unchanged, so press \key{WINDOW} and set \scrtext{Xscl=10} to get readable ticks.
+To compare two or three groups, put each in its own list and turn on \scrtext{Plot2} and \scrtext{Plot3} as boxplots too.
+ZoomStat stacks them on one scale, \scrtext{Plot1} at the top.
+\end{tip}
+
+\begin{writeit}[On paper]
+Draw a scaled axis with its label and units, mark the five numbers, end each whisker at the last value inside the
+fences, and plot each outlier as a separate point. A sketch copied from the screen without a scale earns nothing.
+\end{writeit}
+
+\subsection{Histograms}
+
+ZoomStat is the right first step for a boxplot or a scatterplot. For a histogram it chooses class widths that nobody
+would choose by hand, so you set the window yourself.
+
+\begin{workflow}[label=wf:histogram]{Histogram with sensible classes}
+\begin{steps}
+\item \snd{STAT PLOT} \mi{1:Plot1}, \scrtext{On}, \scrtext{Type:} the \textbf{third} icon. \scrtext{Xlist:} \snd{L1}, \scrtext{Freq:} \typ{1}.
+\item Press \key{WINDOW} and set the classes:
+      \scrtext{Xmin} is the lower boundary of the first class, \scrtext{Xscl} is the class width, and \scrtext{Xmax} is the upper boundary of the last class.
+      For data set A: \scrtext{Xmin=10}, \scrtext{Xmax=60}, \scrtext{Xscl=5}.
+\item Set \scrtext{Ymin=-2}, \scrtext{Ymax=6}, \scrtext{Yscl=1}. \scrtext{Ymax} must be a little above the tallest bar, and a negative
+      \scrtext{Ymin} leaves room for the trace read-out under the axis.
+\item \key{GRAPH}, then \key{TRACE} and \kr{} to read each class and its frequency.
+\end{steps}
+\see{bars of height 1, 2, 4, 3, 3, 1, a gap, and a single bar for 55 to 60. Tracing the tallest bar shows \scrtext{min=20}, \scrtext{max<25}, \scrtext{n=4}.}
+\end{workflow}
+
+\begin{screens}[0.232\linewidth]{The same data, before and after setting the window.\label{fig:hist}}
+\shot{hist-zoomstat}{After ZoomStat: four wide bars.}\shotsep
+\shot{hist-zoomstat-window}{Why: a class width of 9.2.}\shotsep
+\shot{hist-window}{The window from step 2.}\shotsep
+\shot{hist-good}{Classes of width 5, traced.}
+\end{screens}
+
+\begin{trap}
+A class runs from \scrtext{min} up to but not including \scrtext{max}, so a value exactly on a boundary is counted in the
+\emph{higher} class: 20 is in the class 20 to 25. If your course counts boundary values the other way, shift \scrtext{Xmin} by half a unit
+(\scrtext{Xmin=10.5} for whole-number data).
+\end{trap}
+
+\begin{writeit}[Describing a distribution]
+The screen shows the shape; you still have to name it. Three sentences are usually wanted: \textbf{shape}
+(``positively skewed, with an outlier at 58 minutes''), \textbf{centre} (``median 25 minutes'') and \textbf{spread}
+(``IQR 11 minutes''). For skewed data or data with outliers, quote the median and IQR, not the mean and standard deviation.
+\end{writeit}
+
+\subsection{Sorting and building new lists}
+
+\begin{screens}[0.31\linewidth]{\snd{LIST} has the list commands that the \key{STAT} menu does not.}
+\shot{list-ops}{\tab{OPS}: sorting, sequences, running totals, differences.}\shotsep
+\shot{list-math}{\tab{MATH}: one-line statistics for the home screen.}
+\end{screens}
+
+{\tablefont
+\begin{longtable}{@{}L{5.6cm}L{10.7cm}@{}}
+\toprule
+\thd{Type on the home screen} & \thd{Result}\\
+\midrule
+\endhead
+\scrtext{SortA(L\textsubscript{1})} & Sorts \Lone{} into ascending order, permanently. \scrtext{SortD(} sorts descending. Both are also under \key{STAT}.\\
+\scrtext{SortA(L\textsubscript{1},L\textsubscript{2})} & Sorts by \Lone{} and carries \Ltwo{} along, so pairs stay together. Use this form for bivariate data.\\
+\scrtext{L\textsubscript{1}$\rightarrow$L\textsubscript{4}} & A copy. Make one before sorting if the original order matters.\\
+\scrtext{$\Delta$List(L\textsubscript{1})} & Differences between neighbours. For sorted data set A the last gap is 22, which is how an outlier looks in the numbers.\\
+\scrtext{cumSum(L\textsubscript{3})} & Running totals: cumulative frequencies \scrtext{\{3 10 19 25 28 30\}} for the siblings table.\\
+\scrtext{L\textsubscript{3}/sum(L\textsubscript{3})$\rightarrow$L\textsubscript{4}} & Relative frequencies.\\
+\scrtext{(L\textsubscript{1}-mean(L\textsubscript{1}))/stdDev(L\textsubscript{1})$\rightarrow$L\textsubscript{4}} & A list of $z$-scores. For data set A the value 58 has $z=2.87$.\\
+\scrtext{L\textsubscript{2}-L\textsubscript{1}$\rightarrow$L\textsubscript{3}} & Differences for paired data (after minus before). Then run \scrtext{1-Var Stats} on \Lthree.\\
+\scrtext{seq(X,X,0,20,1)$\rightarrow$L\textsubscript{1}} & The whole numbers 0 to 20, without typing them (\snd{LIST} \tab{OPS} \mi{5:seq(}).\\
+\bottomrule
+\end{longtable}}
+
+You can also type a formula at the top of a column in the list editor: arrow onto the list name, type for example
+\scrtext{L\textsubscript{2}-L\textsubscript{1}} and press \kenter. The column is filled once, exactly as with \ksto.
+
+\begin{trap}
+If you wrap that formula in quotation marks, it stays attached to the list and recalculates whenever the other lists change.
+That looks convenient and then produces \scrtext{ERROR: DIMENSION MISMATCH} days later when one of the source lists is cleared.
+Leave the quotation marks out.
+\end{trap}
+
+\subsection{Errors you will meet, and the fix}\label{sec:univ-errors}
+
+\begin{screens}[0.232\linewidth]{The four error screens of this section. The grey text under the line is the calculator's own hint.\label{fig:errors-stat}}
+\shot{err-dim-mismatch}{Lists of unequal length.}\shotsep
+\shot{err-invalid-dim}{A plot that uses an empty list.}\shotsep
+\shot{err-stat}{Too many histogram classes.}\shotsep
+\shot{err-window-range}{\scrtext{Xmin} not below \scrtext{Xmax}.}
+\end{screens}
+
+\begin{ftable}{Univariate problems and what to do about them.\label{tab:univ-errors}}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}L{5.4cm}Y@{}}
+\toprule
+\thd{What you see} & \thd{Cause} & \thd{Fix}\\
+\midrule
+\scrtext{ERROR: DIMENSION MISMATCH} when you press \key{GRAPH} & A statistics plot is on and its two lists have different lengths. Often it is an old plot you forgot. & \snd{STAT PLOT} \mi{4:PlotsOff} \kenter, or correct the lists.\\
+\scrtext{ERROR: DIMENSION MISMATCH} from \scrtext{1-Var Stats} & \scrtext{FreqList} is left over from an earlier calculation. & Open the wizard again and \key{CLEAR} the \scrtext{FreqList} field.\\
+\scrtext{ERROR: INVALID DIMENSION} & A plot refers to an empty list. & Enter the data, or turn the plot off.\\
+\scrtext{ERROR: STAT} on a histogram & \scrtext{Xscl} is too small for the window: more classes than the screen can draw. & Increase \scrtext{Xscl}, or run ZoomStat and then set the window.\\
+\scrtext{ERROR: WINDOW RANGE} & \scrtext{Xmin} is not less than \scrtext{Xmax} (or the same for $y$). & Correct the WINDOW values, or \key{ZOOM} \mi{6:ZStandard}.\\
+A column is missing from the editor & It was removed with \key{DEL}. The data still exist. & \key{STAT} \mi{5:SetUpEditor} \kenter.\\
+\scrtext{n} is far too large or too small & A frequency list is being used, or is missing. & Check \scrtext{FreqList} in the wizard.\\
+The plot is a thin sliver, or blank & The window belongs to an earlier graph. & \key{ZOOM} \mi{9:ZoomStat}.\\
+Functions are drawn across the plot & Old equations are still selected in \key{Y=}. & Clear them, or use \scrtext{FnOff} (Table~\ref{tab:clear}).\\
+The boxplot shows no outlier & The fifth plot type is selected. & Choose the fourth.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}

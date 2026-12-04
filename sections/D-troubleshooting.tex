@@ -1,0 +1,69 @@
+\newsection{Troubleshooting}\label{app:trouble}
+
+Every error screen has the same layout: the name of the error, \mi{1:Quit} to return to the home screen, usually
+\mi{2:Goto} to jump to the place that caused it, and a few lines of advice from the calculator itself. Read the advice. It is
+often exactly right.
+
+\begin{screens}{Error screens not shown elsewhere in the guide.\label{fig:errors-more}}
+\shot{err-syntax}{A misplaced sign, comma or bracket.}\shotsep
+\shot{err-domain}{An argument outside the allowed range.}\shotsep
+\shot{err-nonreal}{$\sqrt{-4}$ in \scrtext{REAL} mode.}
+\end{screens}
+\begin{screens}{}
+\shot{err-illegal-nest}{A function that refers to itself.}\shotsep
+\shot{err-no-sign}{\mi{2:zero} with no zero between the bounds.}\shotsep
+\shot{err-archived}{Editing an archived program.}
+\end{screens}
+
+{\tablefont
+\begin{longtable}{@{}L{3.8cm}L{5.9cm}Z{3.8cm+5.9cm+4\tabcolsep}@{}}
+\toprule
+\thd{Error} & \thd{Usual cause in this guide's topics} & \thd{Fix}\\
+\midrule
+\endhead
+\scrtext{ARCHIVED} & Trying to edit or change an archived program or list. & \snd{MEM} \mi{6:UnArchive}, then the name.\\
+\scrtext{DIMENSION MISMATCH} (Fig.~\ref{fig:errors-stat}, \ref{fig:stale}) & Two lists of different lengths in a plot, a regression or a frequency calculation. & \snd{STAT PLOT} \mi{4:PlotsOff}; check the lists and the \scrtext{FreqList} field.\\
+\scrtext{DIVIDE BY 0} (Fig.~\ref{fig:improper}) & A calculation, or a numerical integral, met a division by zero. & Check the expression. For an integral, the integrand is unbounded: treat it as improper.\\
+\scrtext{DOMAIN} & $p$ outside 0 to 1, or a logarithmic regression (\scrtext{LnReg}, \scrtext{PwrReg}) on data containing 0 or negative values. & Correct the argument, or choose a different model.\\
+\scrtext{ILLEGAL NEST} & \Yone{} used inside its own definition, or one numerical command nested inside another in a way the calculator does not allow. & Rewrite the function. Keep nesting to one level.\\
+\scrtext{INVALID DIMENSION} (Fig.~\ref{fig:errors-stat}) & A plot or command refers to an empty list. & Enter the data, or turn the plot off.\\
+\scrtext{NO SIGN CHANGE} & \mi{2:zero} or the solver found no root between the bounds. & Look at the graph; move the bounds or the guess.\\
+\scrtext{NONREAL ANSWERS} & The square root or logarithm of a negative number in \scrtext{REAL} mode. & Usually a sign or bracket error earlier in the line.\\
+\scrtext{OVERFLOW} (Fig.~\ref{fig:counting}) & A result beyond $10^{100}$, such as \scrtext{70!}. & Simplify first: cancel factorials by hand.\\
+\scrtext{STAT} (Fig.~\ref{fig:errors-stat}) & A histogram with too many classes, or a regression with too few points. & Increase \scrtext{Xscl}; check the data.\\
+\scrtext{SYNTAX} & \key{--} used for a negative, a missing comma or bracket, an empty template box, or a command typed in letters. & \mi{2:Goto} puts the cursor on the problem.\\
+\scrtext{TOLERANCE NOT MET} (Fig.~\ref{fig:improper}) & A numerical integral could not reach its accuracy target, usually because the integrand is unbounded on the interval. & The integral is improper or does not exist. Work by hand.\\
+\scrtext{WINDOW RANGE} (Fig.~\ref{fig:errors-stat}) & \scrtext{Xmin} not less than \scrtext{Xmax}, or the same for $y$. & \key{WINDOW}, or \key{ZOOM} \mi{6:ZStandard}.\\
+\midrule
+\scrtext{ARGUMENT} & Too many or too few arguments for a command. & \key{+} on the command in its menu shows what it expects.\\
+\scrtext{BOUND} & Left bound greater than right bound in a CALC tool, or a guess outside them. & Enter the bounds again, left first.\\
+\scrtext{BREAK} & You pressed \key{ON} during a calculation or program. & \mi{1:Quit}.\\
+\scrtext{DATA TYPE} & A list where a number was expected, or the reverse. & Check each argument.\\
+\scrtext{MEMORY} & RAM is full. & Archive or delete programs and lists (Section~\ref{sec:memory}).\\
+\scrtext{UNDEFINED} & A list, function or variable that does not exist: for example \scrtext{RESID} before any regression. & Create it, or run the step that creates it.\\
+\bottomrule
+\caption{Error messages. The first group was reproduced on the emulator; the second group is described from experience and is not illustrated.}
+\end{longtable}}
+
+\subsection*{Symptoms that are not error messages}
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{5.4cm}L{5.2cm}Y@{}}
+\toprule
+\thd{Symptom} & \thd{Cause} & \thd{Fix}\\
+\midrule
+Regression shows no \scrtext{r} & Stat Diagnostics off & \key{MODE}, \scrtext{STAT DIAGNOSTICS: ON}\\
+The regression line is missing from the graph & \scrtext{Store RegEQ} left empty & Run the regression again and fill it in\\
+Graph screen is blank & Window does not contain the curve; or the function is deselected & \key{ZOOM} \mi{0:ZoomFit}; check the \scrtext{=} signs in \key{Y=}\\
+A plot of dots appears on a function graph & A statistics plot is still on & \snd{STAT PLOT} \mi{4:PlotsOff}\\
+Axis is a thick black bar & \scrtext{Xscl} or \scrtext{Yscl} far too small for the window & Set the scale in \key{WINDOW}\\
+Answers are slightly off (\scrtext{2.999999}) & Numerical derivative or search & Round; confirm by algebra\\
+Trigonometric values are wrong & Angle mode & Status bar; \key{MODE}\\
+A probability is on the wrong side of the mean & \scrtext{Tail} left on \scrtext{RIGHT} or \scrtext{CENTER} & Reselect \scrtext{LEFT} (Workflow~\ref{wf:invnorm})\\
+Statistics are wrong but no error & Stale \scrtext{FreqList} of matching length & \key{CLEAR} the field\\
+Program runs but gives nonsense & It reads \Lone, \Ltwo{} or \Yone, which now hold something else & Check the ``Needs'' line of the program\\
+Keys type letters & Alpha lock is on & Press \kal{} once\\
+The cursor replaces instead of inserting & Overwrite mode is the default & \snd{INS}\\
+\bottomrule
+\end{tabularx}
+\end{ftable}

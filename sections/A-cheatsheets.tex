@@ -1,0 +1,105 @@
+\newsection{One-page cheat sheets}\label{app:cheat}
+
+Four pages, one per topic, with nothing but keys and checks. Each line points back to the workflow that explains it.
+Print the page you need.
+
+\newcommand{\sheetrow}[3]{#1 & #2 & #3\\}
+\newenvironment{sheet}{\par\tablefont\footnotesize\renewcommand{\arraystretch}{1.42}%
+  \tabularx{\linewidth}{@{}L{3.5cm}L{7.6cm}Y@{}}\toprule
+  \thd{Task} & \thd{Keys} & \thd{Check}\\\midrule}{\bottomrule\endtabularx\par}
+
+\subsection{Univariate data (data in \texorpdfstring{L\textsubscript{1}}{L1})}
+
+\begin{sheet}
+\sheetrow{Clear and enter a list}{\key{STAT} \mi{1}; \ku{} to the name, \key{CLEAR} \kenter; type values}{row counter (\ref{wf:enter})}
+\sheetrow{Summary statistics}{\key{STAT} \kr{} \mi{1}; \scrtext{List:L\textsubscript{1}}; \scrtext{FreqList:} empty; \scrtext{Calculate}}{\scrtext{n} (\ref{wf:onevar})}
+\sheetrow{With frequencies}{same, \scrtext{List:} values, \scrtext{FreqList:} frequencies}{\scrtext{n} $=$ total (\ref{wf:onevarfreq})}
+\sheetrow{Which standard deviation}{sample: \scrtext{Sx}\quad population or distribution: \scrtext{$\sigma$x}}{wording of question}
+\sheetrow{Variance}{\key{VARS} \mi{5} \mi{3} \key{x\textsuperscript{2}} \kenter}{do not square a rounded value}
+\sheetrow{IQR}{\key{VARS} \mi{5} \kl{} \mi{9} \key{--} \key{VARS} \mi{5} \kl{} \mi{7} \ksto{} \alp{I} \kenter}{(\ref{wf:fences})}
+\sheetrow{Fences}{\scrtext{Q\textsubscript{1}-1.5I} and \scrtext{Q\textsubscript{3}+1.5I}}{compare with \scrtext{minX}, \scrtext{maxX}}
+\sheetrow{Boxplot with outliers}{\snd{STAT PLOT} \mi{1}; \scrtext{On}; \textbf{fourth} icon; \scrtext{Xlist:L\textsubscript{1}}; \key{ZOOM} \mi{9}; \key{TRACE}}{whisker ends (\ref{wf:boxplot})}
+\sheetrow{Histogram}{third icon; \key{WINDOW}: \scrtext{Xmin}, \scrtext{Xmax}, \scrtext{Xscl} $=$ class width; \key{GRAPH}; \key{TRACE}}{class boundaries (\ref{wf:histogram})}
+\sheetrow{One statistic only}{\snd{LIST} \kl{} : \mi{3:mean(} \mi{4:median(} \mi{7:stdDev(}}{\scrtext{stdDev(} is \scrtext{Sx}}
+\sheetrow{Sort}{\scrtext{SortA(L\textsubscript{1})}; pairs: \scrtext{SortA(L\textsubscript{1},L\textsubscript{2})}}{permanent}
+\sheetrow{$z$-scores}{\scrtext{(L\textsubscript{1}-mean(L\textsubscript{1}))/stdDev(L\textsubscript{1})$\rightarrow$L\textsubscript{2}}}{}
+\sheetrow{Cumulative frequencies}{\scrtext{cumSum(L\textsubscript{3})}}{last value $=n$}
+\sheetrow{Graph error}{\snd{STAT PLOT} \mi{4} \kenter{} (PlotsOff)}{Table~\ref{tab:univ-errors}}
+\sheetrow{Missing column}{\key{STAT} \mi{5} \kenter{} (SetUpEditor)}{}
+\end{sheet}
+
+\textbf{Write:} shape, centre and spread in context; the fence calculation with numbers; a scaled, labelled plot.
+
+\clearpage
+\subsection{Bivariate data ($x$ in \texorpdfstring{L\textsubscript{1}}{L1}, $y$ in \texorpdfstring{L\textsubscript{2}}{L2})}
+
+\begin{sheet}
+\sheetrow{Scatterplot}{\snd{STAT PLOT} \mi{1}; \scrtext{On}; first icon; \scrtext{L\textsubscript{1}}, \scrtext{L\textsubscript{2}}; \key{ZOOM} \mi{9}}{set \scrtext{Xscl}, \scrtext{Yscl} (\ref{wf:scatter})}
+\sheetrow{Means, SDs, sums}{\key{STAT} \kr{} \mi{2}}{(\ref{wf:twovar})}
+\sheetrow{Least squares line}{\key{STAT} \kr{} \mi{8}; lists; \scrtext{FreqList:} empty; \scrtext{Store RegEQ:} \alp{F4} \kenter; \scrtext{Calculate}}{\scrtext{y=a+bx}: \scrtext{b} is slope (\ref{wf:linreg})}
+\sheetrow{No \scrtext{r} shown}{\key{MODE}; \scrtext{STAT DIAGNOSTICS: ON}}{(\ref{wf:mode})}
+\sheetrow{Slope by formula}{$b=r\,S_y/S_x$,\quad $a=\bar y-b\bar x$}{agrees with LinReg}
+\sheetrow{Residual plot}{\snd{STAT PLOT} \mi{2}; \scrtext{Xlist:L\textsubscript{1}}; \scrtext{Ylist:} \snd{LIST} \scrtext{RESID} \kenter; \scrtext{Plot1} off; \Yone{} off; \key{ZOOM} \mi{9}}{pattern? (\ref{wf:residplot})}
+\sheetrow{Residuals as a list}{\snd{LIST} \scrtext{RESID} \ksto{} \snd{L3} \kenter}{sum is 0}
+\sheetrow{Residual SD $s$}{\key{STAT} \kl{} \mi{F:LinRegTTest}; \scrtext{Calculate}; scroll to \scrtext{s}}{units of $y$}
+\sheetrow{Predict}{\alp{F4} \kenter{} \typ{(30)} \kenter}{inside the data? (\ref{wf:predict})}
+\sheetrow{Exponential model}{\key{STAT} \kr{} \mi{0}; store in \Ytwo}{\scrtext{y=a*b\textasciicircum{}x} (\ref{wf:expreg})}
+\sheetrow{Other models}{\mi{5:QuadReg}\quad \mi{9:LnReg}\quad \mi{A:PwrReg}}{Table~\ref{tab:models}}
+\sheetrow{Log transformation}{\key{LOG} \snd{L2} \key{)} \ksto{} \snd{L3} \kenter; LinReg on \scrtext{L\textsubscript{1}}, \scrtext{L\textsubscript{3}}}{residual plot again}
+\sheetrow{Keep pairs when sorting}{\scrtext{SortA(L\textsubscript{1},L\textsubscript{2})}}{}
+\sheetrow{\scrtext{DIMENSION MISMATCH}}{lists of unequal length, or a stale \scrtext{FreqList}}{Figure~\ref{fig:stale}}
+\end{sheet}
+
+\textbf{Write:} direction, form and strength; the equation in the variables' names; slope and intercept in context;
+$r^2$ as a percentage of variation explained; whether the residual plot supports the model; interpolation or extrapolation.
+
+\clearpage
+\subsection{Probability}
+
+\begin{sheet}
+\sheetrow{$^nC_r$, $^nP_r$, $n!$}{$n$, \key{MATH} \kl{} \kl{} \mi{3} (or \mi{2}, \mi{4}), $r$; or \alp{F2} \mi{8}}{(\ref{wf:ncr})}
+\sheetrow{$E(X)$, SD from a table}{values in \Lone, probabilities in \Ltwo; \key{STAT} \kr{} \mi{1} with \scrtext{FreqList:L\textsubscript{2}}}{\scrtext{n=1}; use \scrtext{$\sigma$x} (\ref{wf:drv})}
+\sheetrow{$P(X=k)$ binomial}{\snd{DISTR} \alp{A}; trials, $p$, $k$}{(\ref{wf:binom})}
+\sheetrow{$P(X\le k)$}{\snd{DISTR} \alp{B}; trials, $p$, $k$}{$k$ is included}
+\sheetrow{$P(X\ge k)$}{\typ{1} \key{--} \snd{DISTR} \alp{B} with $k-1$}{off by one}
+\sheetrow{$P(a\le X\le b)$}{\scrtext{binomcdf(n,p,b)-binomcdf(n,p,a-1)}}{Table~\ref{tab:binom}}
+\sheetrow{Whole distribution}{\scrtext{seq(X,X,0,n,1)$\rightarrow$L\textsubscript{1}}; \scrtext{binompdf(n,p)$\rightarrow$L\textsubscript{2}}}{(\ref{wf:binomdist})}
+\sheetrow{Smallest $n$}{\Yone\scrtext{=1-binomcdf(X,p,0)}; \snd{TABLE}}{first row past target (\ref{wf:binomn})}
+\sheetrow{Normal probability}{\snd{DISTR} \mi{2}; lower, upper, $\mu$, $\sigma$}{$\sigma$, not $\sigma^2$ (\ref{wf:normalcdf})}
+\sheetrow{$\pm\infty$}{\kneg\,\typ{1}\,\snd{EE}\,\typ{99} and \typ{1}\,\snd{EE}\,\typ{99}}{\kneg, not \key{--}}
+\sheetrow{Inverse normal}{\snd{DISTR} \mi{3}; area to the \emph{left}, $\mu$, $\sigma$; \scrtext{Tail} row \kenter}{\scrtext{LEFT} (\ref{wf:invnorm})}
+\sheetrow{$z$ for unknown $\mu$ or $\sigma$}{\scrtext{invNorm(area,0,1,LEFT)}, then solve $z=(x-\mu)/\sigma$}{(\ref{wf:reverse})}
+\sheetrow{Shaded sketch}{window $\mu\pm3\sigma$, \scrtext{Ymax} $0.5/\sigma$; \snd{DISTR} \kr{} \mi{1}}{\snd{DRAW} \mi{1} after (\ref{wf:shadenorm})}
+\sheetrow{pdf: probability, mean}{\key{MATH} \mi{9}: $\int f$, $\int xf$, $\int x^2f$}{$\int f=1$ (Table~\ref{tab:pdf})}
+\sheetrow{pdf: median}{\key{MATH} \ku{} \kenter; $\int_a^M f=0.5$; \key{GRAPH}; guess; \key{GRAPH}}{(\ref{wf:median})}
+\end{sheet}
+
+\textbf{Write:} the distribution ($X\sim\mathrm{Bi}(n,p)$ or $N(\mu,\sigma^2)$), the probability statement, the answer to four
+decimal places, and a labelled sketch for every normal question.
+
+\clearpage
+\subsection{Calculus ($f$ in \texorpdfstring{Y\textsubscript{1}}{Y1})}
+
+\begin{sheet}
+\sheetrow{$f'(a)$}{\key{MATH} \mi{8}; \kxt; \alp{F4} \kenter; \kr; $a$; \kenter}{round to 4 or 5 s.f. (\ref{wf:nderiv})}
+\sheetrow{Graph of $f'$}{\Ytwo: \key{MATH} \mi{8}, \kxt, \Yone, \kr, \kxt}{slow; \scrtext{Xres=3} (\ref{wf:fprime})}
+\sheetrow{Check a hand derivative}{type it in \Ythree; compare with \Ytwo{} in \snd{TABLE}}{\scrtext{1\EE-6} is 0}
+\sheetrow{$\int_a^b f(x)\,dx$}{\key{MATH} \mi{9}; $a$; \kr; $b$; \kr; \alp{F4} \kenter; \kr; \kxt}{(\ref{wf:fnint})}
+\sheetrow{Shaded integral}{\key{GRAPH}; \snd{CALC} \mi{7}; $a$ \kenter; $b$ \kenter}{fewer digits (\ref{wf:graphint})}
+\sheetrow{Area, curve crosses axis}{integrate \scrtext{abs(Y\textsubscript{1})}, or split at the zeros}{area $\ne$ integral}
+\sheetrow{Maximum, minimum}{\snd{CALC} \mi{4} or \mi{3}; type left and right bounds; \kenter}{\scrtext{3.0000007} is 3 (\ref{wf:maxmin})}
+\sheetrow{Zero}{\snd{CALC} \mi{2}; bounds; \kenter}{sign change needed}
+\sheetrow{Intersection}{\snd{CALC} \mi{5}; \kenter{} \kenter; guess; then \kxt{} \ksto{} \alp{A}}{store at once (\ref{wf:areabetween})}
+\sheetrow{Area between curves}{\key{MATH} \mi{9} from \scrtext{A} to \scrtext{B} of upper $-$ lower}{or \scrtext{abs(} of difference}
+\sheetrow{Tangent line}{\snd{DRAW} \mi{5}; $a$; \kenter}{\snd{DRAW} \mi{1} to clear}
+\sheetrow{Inflection}{\snd{CALC} \mi{3} or \mi{4} on the graph of $f'$}{sign change of $f''$}
+\sheetrow{Antiderivative graph}{\scrtext{fnInt(Y\textsubscript{1}(T),T,0,X)} in \key{Y=}}{$F(0)=0$ (\ref{wf:antideriv})}
+\sheetrow{Average value}{\scrtext{fnInt(Y\textsubscript{1},X,a,b)/(b-a)}}{Table~\ref{tab:calc2apps}}
+\sheetrow{Volume about $x$-axis}{\scrtext{$\pi$fnInt(Y\textsubscript{1}\textsuperscript{2},X,a,b)}}{}
+\sheetrow{Improper integral}{moderate upper limit, then a larger one}{never \scrtext{1\EE99}}
+\sheetrow{Partial sum}{\key{MATH} \mi{0}; index; lower; \kr; upper; \kr; term}{Table~\ref{tab:sums}}
+\sheetrow{Trapezoid, Simpson}{program \scrtext{NUMINT}}{Section~\ref{sec:programs}}
+\end{sheet}
+
+\textbf{Write:} the integral or equation you set up; exact values from algebra where the question asks; the sign test for
+turning points and inflections; \scrtext{RADIAN} mode for anything trigonometric.

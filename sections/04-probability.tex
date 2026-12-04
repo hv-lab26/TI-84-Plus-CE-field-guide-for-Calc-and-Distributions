@@ -1,0 +1,339 @@
+\newsection{Probability distributions}\label{sec:probability}
+
+Almost every probability question a calculator can help with is one of four kinds: a count, a discrete
+distribution given as a table, a binomial probability, or an area under a curve. Each has one menu and one or two
+habits that prevent the usual mistakes. The commands are under \key{MATH} \tab{PROB} and \snd{DISTR} (the \key{VARS} key).
+
+\subsection{Counting: combinations, permutations, factorials}
+
+\begin{workflow}[label=wf:ncr]{nCr, nPr and factorial}
+\begin{steps}
+\item Type the first number: \typ{10}.
+\item \key{MATH} \kl{} \kl{} \tab{PROB} \mi{3:nCr}. (One \kl{} lands on \tab{FRAC}; \tab{PROB} is the fourth tab.)
+\item Type the second number, \typ{3}, and press \kenter.
+\end{steps}
+\see{$\binom{10}{3}=120$. In the same way \mi{2:nPr} gives $^{10}P_3=720$ and \typ{6} \mi{4:!} gives $6!=720$.}
+\end{workflow}
+
+\begin{screens}{Counting.\label{fig:counting}}
+\shot{math-prob}{\key{MATH} \tab{PROB}.}\shotsep
+\shot{ncr-home}{MathPrint shows the notation you write on paper.}\shotsep
+\shot{err-overflow}{\scrtext{70!} is larger than $10^{100}$, the calculator's limit.}
+\end{screens}
+
+\fastsafe{\alp{F2} opens the \scrtext{FUNC} shortcut menu, where \mi{7:nPr}, \mi{8:nCr} and \mi{9:!} are templates with empty boxes:
+fill the first box, press \kr, fill the second. No tab-hopping.}
+{Write the formula before you reach for the key, for example $\binom{10}{3}=\dfrac{10!}{3!\,7!}$. Most of the
+marks in a counting question are for choosing between $^nC_r$ and $^nP_r$, which the calculator cannot do.}
+
+\subsection{A discrete random variable from a table}
+
+\begin{center}\tablefont
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$x$ (in \Lone) & 0 & 1 & 2 & 3\\
+$P(X=x)$ (in \Ltwo) & 0.1 & 0.3 & 0.4 & 0.2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{workflow}[label=wf:drv]{Mean and standard deviation of a discrete random variable}
+\begin{steps}
+\item Enter the values in \Lone{} and the probabilities in \Ltwo.
+\item \key{STAT} \kr{} \tab{CALC} \mi{1:1-Var Stats}, with \scrtext{List:L\textsubscript{1}} and \scrtext{FreqList:L\textsubscript{2}}. The probabilities act as frequencies.
+\item Read \scrtext{$\bar{\mathtt{x}}$} as $E(X)$ and \scrtext{$\sigma$x} as $\mathrm{SD}(X)$.
+\item Check that \scrtext{n=1}. It is the sum of the probabilities.
+\end{steps}
+\see{$E(X)=1.7$, $\mathrm{SD}(X)=0.9$, so $\mathrm{Var}(X)=0.9^2=0.81$.}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{}
+\shot{drv-stats}{\scrtext{Sx} is blank, because a sample standard deviation has no meaning when the ``frequencies'' are probabilities. \scrtext{$\Sigma$x\textsuperscript{2}=3.7} is $E(X^2)$.}
+\end{screens}
+
+\begin{writeit}
+$E(X)=\sum x\,p(x)=0(0.1)+1(0.3)+2(0.4)+3(0.2)=1.7$.\quad
+$\mathrm{Var}(X)=E(X^2)-[E(X)]^2=3.7-1.7^2=0.81$.\\
+Both intermediate numbers are on the calculator screen, so you can check each line of working as you write it.
+\end{writeit}
+
+\begin{trap}
+If \scrtext{n} is not 1, the probabilities do not add to 1: either a value was mistyped or the question wants you to find
+a missing probability first. \scrtext{sum(L\textsubscript{2})} on the home screen shows the total.
+\end{trap}
+
+\subsection{The binomial distribution}
+
+For $X\sim\mathrm{Bi}(n,p)$ there are two commands. \scrtext{binompdf(} gives the probability of \emph{exactly} one value,
+and \scrtext{binomcdf(} gives the probability of that value \emph{or fewer}. Everything else is built from those two.
+
+\begin{ftable}{Translating the wording. The examples use $n=20$, $p=0.3$.\label{tab:binom}}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}L{2.3cm}L{6.3cm}Y@{}}
+\toprule
+\thd{Words} & \thd{Symbols} & \thd{Type} & \thd{Result}\\
+\midrule
+exactly 6 & $P(X=6)$ & \scrtext{binompdf(20,.3,6)} & 0.1916\\
+at most 6; no more than 6 & $P(X\le 6)$ & \scrtext{binomcdf(20,.3,6)} & 0.6080\\
+fewer than 6 & $P(X<6)$ & \scrtext{binomcdf(20,.3,5)} & 0.4164\\
+at least 7 & $P(X\ge 7)$ & \scrtext{1-binomcdf(20,.3,6)} & 0.3920\\
+more than 7 & $P(X>7)$ & \scrtext{1-binomcdf(20,.3,7)} & 0.2277\\
+between 4 and 8 inclusive & $P(4\le X\le 8)$ & \scrtext{binomcdf(20,.3,8)-binomcdf(20,.3,3)} & 0.7796\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{workflow}[label=wf:binom]{A binomial probability with the wizard}
+\begin{steps}
+\item \snd{DISTR}, then \alp{A} for \mi{A:binompdf(} or \alp{B} for \mi{B:binomcdf(}. (Or press \ku{} to come up from the bottom of the menu.)
+\item \scrtext{trials:} \typ{20}. \scrtext{p:} \typ{.3}. \scrtext{x value:} \typ{6}.
+\item \scrtext{Paste} \kenter{} puts the finished command on the home screen. Press \kenter{} again to run it.
+\item For ``at least'' and ``more than'', type \typ{1} \key{--} first and then open the wizard.
+\end{steps}
+\see{\scrtext{binompdf(20,.3,6)} gives $0.1916389828$, \scrtext{binomcdf(20,.3,6)} gives $0.6080098118$ and \scrtext{1-binomcdf(20,.3,6)} gives $0.3919901882$.}
+\end{workflow}
+
+\begin{screens}[0.232\linewidth]{Binomial probabilities.\label{fig:binom}}
+\shot{distr-menu}{\snd{DISTR}, top.}\shotsep
+\shot{distr-menu2}{\snd{DISTR}, scrolled.}\shotsep
+\shot{binompdf-wizard}{The wizard.}\shotsep
+\shot{binom-home}{Three results.}
+\end{screens}
+
+\begin{trap}[Trap: off by one]
+The third argument of \scrtext{binomcdf(} is \emph{included}. ``At least 7'' is everything except ``6 or fewer'', so it is
+\scrtext{1-binomcdf(20,.3,6)}, with a 6. Before pressing \kenter, say the complement out loud: ``at least 7 is one minus at most 6''.
+\end{trap}
+
+\begin{writeit}
+Calculator syntax is not mathematical working. Write the distribution, the probability statement and the answer:\\
+$X\sim\mathrm{Bi}(20,\,0.3)$,\quad $P(X\ge 7)=1-P(X\le 6)=0.3920$.\\
+Add the mean $np=6$ and standard deviation $\sqrt{np(1-p)}=2.049$ when the question asks for them. They need no menu.
+\end{writeit}
+
+\subsubsection{The whole distribution at once}
+
+\begin{workflow}[label=wf:binomdist]{Tabulate and plot a binomial distribution}
+\begin{steps}
+\item \snd{LIST} \kr{} \tab{OPS} \mi{5:seq(}. Fill in \scrtext{Expr:X}, \scrtext{Variable:X}, \scrtext{start:0}, \scrtext{end:20}, \scrtext{step:1}, then \scrtext{Paste}.
+      Finish the line with \ksto{} \snd{L1} \kenter.
+\item Open the \scrtext{binompdf(} wizard with \scrtext{trials:20}, \scrtext{p:.3} and \scrtext{x value} left \emph{empty}. \scrtext{Paste}, then \ksto{} \snd{L2} \kenter.
+      \Ltwo{} now holds all 21 probabilities.
+\item \snd{STAT PLOT} \mi{1:Plot1}: \scrtext{On}, third icon (histogram), \scrtext{Xlist:L\textsubscript{1}}, \scrtext{Freq:L\textsubscript{2}}.
+\item \key{WINDOW}: \scrtext{Xmin=-.5}, \scrtext{Xmax=20.5}, \scrtext{Xscl=1}, \scrtext{Ymin=-.06}, \scrtext{Ymax=.22}, \scrtext{Yscl=.05}. \key{GRAPH}, then \key{TRACE}.
+\end{steps}
+\see{a hump centred near 6. Tracing to the bar for 6 shows \scrtext{n=0.191639}, the same value as \scrtext{binompdf(20,.3,6)}.}
+\end{workflow}
+
+\begin{screens}{A binomial distribution as lists and as a plot.\label{fig:binomdist}}
+\shot{binom-lists-home}{Steps 1 and 2.}\shotsep
+\shot{plot-binom-setup}{Step 3: probabilities as the frequency list.}\shotsep
+\shot{binom-hist}{Step 4. Half-unit window limits centre each bar on a whole number.}
+\end{screens}
+
+With the two lists in place, \scrtext{1-Var Stats L\textsubscript{1},L\textsubscript{2}} (Workflow~\ref{wf:drv}) returns the mean and standard
+deviation of the distribution, and \scrtext{cumSum(L\textsubscript{2})} gives every cumulative probability.
+
+\subsubsection{Working backwards}
+
+\begin{workflow}[label=wf:binomn]{Find the smallest number of trials}
+A typical question: each trial succeeds with probability 0.3. How many trials are needed for the probability of at least
+one success to be at least 0.95?
+\begin{steps}
+\item \key{Y=}. In \Yone{} type \typ{1} \key{--}, open the \scrtext{binomcdf(} wizard and enter \scrtext{trials:X}, \scrtext{p:.3}, \scrtext{x value:0}. \scrtext{Paste}.
+\item \snd{TBLSET}: \scrtext{TblStart=1}, \scrtext{$\Delta$Tbl=1}.
+\item \snd{TABLE}, and read down the \Yone{} column until the value first reaches 0.95.
+\end{steps}
+\see{$0.9424$ at $X=8$ and $0.9596$ at $X=9$, so nine trials are needed.}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{Using the table to search for $n$.\label{fig:binomn}}
+\shot{yeq-binom-n}{Wizards work inside the \key{Y=} editor.}\shotsep
+\shot{binom-find-n-table}{The answer is the first row at or above 0.95.}
+\end{screens}
+
+\scrtext{invBinom(} (\snd{DISTR} \alp{C}) answers the other backwards question. \scrtext{invBinom(.9,20,.3)} returns 9, the
+smallest $k$ for which $P(X\le k)\ge 0.9$. Check it with the two neighbouring values: $P(X\le 8)=0.8867$ and $P(X\le 9)=0.9520$.
+
+\subsection{The normal distribution}
+
+\begin{workflow}[label=wf:normalcdf]{A normal probability}
+For $X\sim N(70,8^2)$, find $P(X<60)$.
+\begin{steps}
+\item \snd{DISTR} \mi{2:normalcdf(}.
+\item \scrtext{lower:} \kneg\,\typ{1}\,\snd{EE}\,\typ{99}. This is $-10^{99}$, the stand-in for $-\infty$. Use the \kneg{} key, not \key{--}.
+\item \scrtext{upper:} \typ{60}. \scrtext{$\mu$:} \typ{70}. \scrtext{$\sigma$:} \typ{8}.
+\item \scrtext{Paste} \kenter, then \kenter.
+\end{steps}
+\see{\scrtext{normalcdf(-1\EE99,60,70,8)} gives $0.105649839$. For an upper tail use \scrtext{upper:1\EE99}; for an interval type both ends.}
+\end{workflow}
+
+\begin{screens}{Normal probabilities.\label{fig:normal}}
+\shot{normalcdf-wizard}{The wizard asks for the standard deviation, not the variance.}\shotsep
+\shot{normal-home}{A lower tail, an interval, and an inverse.}\shotsep
+\shot{shadenorm}{The interval, drawn by \scrtext{ShadeNorm(}.}
+\end{screens}
+
+\begin{ftable}{Three kinds of normal probability for $X\sim N(70,8^2)$.\label{tab:normal}}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm}L{6.1cm}Y@{}}
+\toprule
+\thd{Probability} & \thd{Type} & \thd{Calculator shows}\\
+\midrule
+$P(X<60)$ & \scrtext{normalcdf(-1\EE99,60,70,8)} & 0.105649839\\
+$P(65<X<80)$ & \scrtext{normalcdf(65,80,70,8)} & 0.6283646932\\
+$P(X>85)$ & \scrtext{normalcdf(85,1\EE99,70,8)} & 0.0303962972\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{tip}[How many decimal places?]
+Quote normal probabilities to four decimal places unless told otherwise. The exact value of $P(X>85)$ is
+$0.03039636\ldots$, so the calculator's digits after the sixth decimal place are not reliable. Four places is also what
+every marking scheme expects.
+\end{tip}
+
+\begin{trap}
+The wizard wants \scrtext{$\sigma$}. A question that says ``variance 64'' means $\sigma=8$. A question that leaves $\mu$ and
+$\sigma$ out is about the standard normal: use $\mu=0$ and $\sigma=1$. And \scrtext{normalpdf(} is not a probability at all: it is the
+\emph{height} of the bell curve, useful only for graphing it.
+\end{trap}
+
+\begin{workflow}[label=wf:shadenorm]{Draw the shaded region for your sketch}
+\begin{steps}
+\item Set the window first. For $N(\mu,\sigma^2)$: \scrtext{Xmin}$=\mu-3\sigma$, \scrtext{Xmax}$=\mu+3\sigma$, \scrtext{Xscl}$=\sigma$,
+      \scrtext{Ymax}$\approx 0.5/\sigma$, \scrtext{Ymin}$\approx-\tfrac14$\scrtext{Ymax}. Here: \scrtext{46}, \scrtext{94}, \scrtext{8}, \scrtext{.06} and \scrtext{-.015}.
+\item Turn off plots and functions (Table~\ref{tab:clear}).
+\item \snd{DISTR} \kr{} \tab{DRAW} \mi{1:ShadeNorm(}. Enter \scrtext{lower:65}, \scrtext{upper:80}, \scrtext{$\mu$:70}, \scrtext{$\sigma$:8}, then \scrtext{Draw}.
+\item Before the next one: \snd{DRAW} \mi{1:ClrDraw}. Otherwise the shadings pile up.
+\end{steps}
+\see{\scrtext{Area=0.62836}, \scrtext{low=65}, \scrtext{up=80} under the shaded bell curve.}
+\end{workflow}
+
+\begin{writeit}
+$X\sim N(70,\,8^2)$,\quad $P(65<X<80)=0.6284$, with a labelled sketch: the bell curve, the mean marked at 70, the
+boundaries 65 and 80, and the region between them shaded. The sketch is quick, it is often worth a mark, and it stops you
+shading the wrong tail.
+\end{writeit}
+
+\subsubsection{Inverse normal: from a probability back to a value}
+
+\begin{workflow}[label=wf:invnorm,unbreakable]{Find the value with a given area to its left}
+The top 10\% of scores earn a distinction. For $X\sim N(70,8^2)$, find the cut-off.
+\begin{steps}
+\item Convert the wording to an area on the \emph{left}: the top 10\% starts where 90\% lies below.
+\item \snd{DISTR} \mi{3:invNorm(}. \scrtext{area:} \typ{.9}. \scrtext{$\mu$:} \typ{70}. \scrtext{$\sigma$:} \typ{8}.
+\item \kd{} to the \scrtext{Tail} row and press \kenter{} at once. The cursor always starts on \scrtext{LEFT}, and \kenter{} selects it.
+\item \scrtext{Paste} \kenter, then \kenter.
+\end{steps}
+\see{\scrtext{invNorm(.9,70,8,LEFT)} gives $80.25241253$. The cut-off is a score of about 80.3.}
+\end{workflow}
+
+\begin{screens}{Inverse normal.\label{fig:invnorm}}
+\shot{invnorm-wizard}{The wizard with \scrtext{LEFT} selected.}\shotsep
+\shot{invnorm-tails}{\scrtext{CENTER} returns both ends of the middle 90\%. \scrtext{RIGHT} with area 0.1 is the same cut-off as \scrtext{LEFT} with 0.9.}\shotsep
+\shot{invnorm-wizard-right}{The wizard opened later: \scrtext{RIGHT} is still selected from the previous question.}
+\end{screens}
+
+\begin{trap}[Trap: the Tail setting is remembered]
+The wizard keeps the last \scrtext{Tail} you chose. If the previous question used \scrtext{RIGHT}, the next \scrtext{invNorm(} is pasted
+with \scrtext{RIGHT} unless you change it, and the answer comes out on the wrong side of the mean with no warning. In
+Figure~\ref{fig:reverse} the same three lines are worked twice. With the wrong tail the ``standard deviation'' is negative,
+which at least looks wrong. The mean of 95.25 does not.
+\end{trap}
+
+\subsubsection{Unknown mean or standard deviation}
+
+When $\mu$ or $\sigma$ is the unknown, standardise. The calculator supplies the $z$-value and you do one line of algebra.
+
+\begin{workflow}[label=wf:reverse]{Find $\sigma$ or $\mu$ from a probability}
+\begin{steps}
+\item \textbf{Unknown $\sigma$:} $X\sim N(70,\sigma^2)$ and $P(X<60)=0.2$. Get $z$ with \scrtext{invNorm(.2,0,1,LEFT)}, which gives $-0.8416212335$.
+\item Solve $z=\dfrac{60-70}{\sigma}$: type \typ{(60-70)/} \snd{ANS} \kenter. Result: $\sigma=11.88$.
+\item \textbf{Unknown $\mu$:} $X\sim N(\mu,8^2)$ and $P(X>85)=0.1$, which means that 90\% of the distribution lies below 85. This time the $z$-value is \scrtext{invNorm(.9,0,1,LEFT)}.
+\item Solve $z=\dfrac{85-\mu}{8}$: type \typ{85-8} and paste the \scrtext{invNorm(} command after it. Result: $\mu=74.75$.
+\end{steps}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{Workflow~\ref{wf:reverse}, right and wrong.\label{fig:reverse}}
+\shot{reverse-normal-home}{Correct: \scrtext{LEFT} in both commands.}\shotsep
+\shot{invnorm-right-trap}{The same keys with \scrtext{RIGHT} left over in the wizard.}
+\end{screens}
+
+\subsection{Continuous random variables and calculus}\label{sec:pdf}
+
+A probability density function turns probability into integration, so this is where the two halves of the guide meet.
+The example is $f(x)=\tfrac38x^2$ for $0\le x\le 2$, stored as \Yone\scrtext{=3X\textsuperscript{2}/8}.
+The integral template is \key{MATH} \mi{9:fnInt(} (Workflow~\ref{wf:fnint}).
+
+\begin{ftable}{Everything a pdf question asks for, as integrals.\label{tab:pdf}}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}L{4.0cm}L{4.5cm}Y@{}}
+\toprule
+\thd{Quantity} & \thd{Integral} & \thd{Type} & \thd{Result}\\
+\midrule
+Check that $f$ is a pdf & $\int_0^2 f(x)\,dx$ & \scrtext{fnInt(Y\textsubscript{1},X,0,2)} & 1\\
+$P(X>1.5)$ & $\int_{1.5}^2 f(x)\,dx$ & \scrtext{fnInt(Y\textsubscript{1},X,1.5,2)} & 0.578125\\
+Mean $E(X)$ & $\int_0^2 x f(x)\,dx$ & \scrtext{fnInt(X*Y\textsubscript{1},X,0,2)} & 1.5\\
+$E(X^2)$ & $\int_0^2 x^2 f(x)\,dx$ & \scrtext{fnInt(X\textsuperscript{2}*Y\textsubscript{1},X,0,2)} & 2.4\\
+Variance & $E(X^2)-[E(X)]^2$ & \scrtext{Ans-1.5\textsuperscript{2}} & 0.15\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{workflow}[label=wf:median]{Median or any percentile of a pdf, with the Numeric Solver}
+The median $m$ satisfies $\int_0^m f(x)\,dx=0.5$.
+\begin{steps}
+\item \key{MATH} \ku{} \kenter{} opens \mi{C:Numeric Solver\dots}, the last item of the menu.
+\item \scrtext{E1:} build $\int_0^{M}($\Yone$)\,dX$ with the \scrtext{fnInt(} template; the upper limit is \alp{M}. \scrtext{E2:} \typ{.5}.
+\item Press \key{GRAPH}, the key under the on-screen \scrtext{OK}.
+\item Move the cursor to \scrtext{M=}, type a starting guess such as \typ{1}, and press \key{GRAPH} again, now under \scrtext{SOLVE}.
+\end{steps}
+\see{\scrtext{M=1.5874010519682}, with small squares marking the solved variable and \scrtext{E1-E2=0}. The exact value is $\sqrt[3]{4}$. Ignore the \scrtext{X=} line: $X$ is only the variable of integration.}
+\end{workflow}
+
+\begin{screens}{A pdf question, start to finish.\label{fig:pdf}}
+\shot{pdf-home}{$E(X^2)$, the variance and a probability.}\shotsep
+\shot{solver-eq}{The solver's equation screen.}\shotsep
+\shot{solver-median}{The solved median.}
+\end{screens}
+
+\begin{writeit}
+The calculator's integral is a check, not a method. The marks are for the set-up and the antiderivative:
+$\displaystyle\int_0^m \tfrac38x^2\,dx=\Bigl[\tfrac18x^3\Bigr]_0^m=\tfrac18m^3=0.5$, so $m=\sqrt[3]{4}\approx1.587$.
+\end{writeit}
+
+\subsection{Quick simulations}
+
+Simulated data are useful for checking an answer that seems wrong and for convincing yourself that a formula is
+right. The commands are under \key{MATH} \tab{PROB}; each run gives different numbers.
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{5.6cm}Y@{}}
+\toprule
+\thd{Type} & \thd{What you get}\\
+\midrule
+\scrtext{randInt(1,6,50)$\rightarrow$L\textsubscript{1}} & Fifty rolls of a die in \Lone. Then \scrtext{mean(L\textsubscript{1})} should be near 3.5.\\
+\scrtext{sum(L\textsubscript{1}=6)} & The number of sixes among them. The \scrtext{=} sign is \snd{TEST} \mi{1:=}.\\
+\scrtext{randBin(20,.3,100)$\rightarrow$L\textsubscript{1}} & One hundred simulated values of $X\sim\mathrm{Bi}(20,0.3)$. Their mean should be near 6.\\
+\scrtext{randNorm(70,8,100)$\rightarrow$L\textsubscript{1}} & One hundred simulated values from $N(70,8^2)$. Plot a histogram to see the bell shape.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection{Probability traps in one place}
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{5.3cm}Y@{}}
+\toprule
+\thd{Trap} & \thd{What to do}\\
+\midrule
+\scrtext{pdf} used where \scrtext{cdf} was needed & ``Exactly'' is \scrtext{pdf}. Everything with ``at most'', ``at least'', ``more than'', ``fewer than'' or ``between'' is \scrtext{cdf}.\\
+Off by one in ``at least'' & $P(X\ge k)=1-P(X\le k-1)$. Table~\ref{tab:binom}.\\
+Variance typed as $\sigma$ & Take the square root first.\\
+\scrtext{ERROR: SYNTAX} in \scrtext{-1\EE99} & The leading sign must be \kneg, and \scrtext{\EE} is \snd{EE}, not the letter E.\\
+\scrtext{ERROR: DOMAIN} & $p$ is not between 0 and 1, or the number of trials is not a whole number.\\
+\scrtext{invNorm(} on the wrong side & The area must be the area to the \emph{left}, and \scrtext{Tail} must say \scrtext{LEFT}.\\
+\scrtext{Sx} quoted for a distribution & A probability distribution has $\sigma$, never $S$.\\
+Old shading still on the graph & \snd{DRAW} \mi{1:ClrDraw}.\\
+Rounded $z$ carried forward & Use \snd{ANS} or store the value. Round only the final answer.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}

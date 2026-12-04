@@ -1,0 +1,404 @@
+\newsection{Calculus 2 tools}\label{sec:calculus}
+
+The TI-84 Plus CE has no computer algebra. It cannot tell you that the derivative of $x^3$ is $3x^2$ or find an
+antiderivative. What it can do is produce \emph{numbers}: the value of a derivative at a point, the value of a
+definite integral, the coordinates of a turning point. That is enough to check nearly every line of hand working, and
+it is all that the calculator sections of most integral calculus papers ask for.
+
+Unless stated otherwise, this section uses $f(x)=x^3-6x^2+9x+1$ stored in \Yone, with the window
+\scrtext{Xmin=-1}, \scrtext{Xmax=5}, \scrtext{Xscl=1}, \scrtext{Ymin=-6}, \scrtext{Ymax=10}, \scrtext{Yscl=2}. Check that the status bar says
+\scrtext{RADIAN} before any calculus that involves a trigonometric function.
+
+\subsection{The derivative at a point: nDeriv}
+
+\begin{workflow}[label=wf:nderiv]{Numerical derivative at a point}
+\begin{steps}
+\item \key{MATH} \mi{8:nDeriv(}, or \alp{F2} \mi{3:nDeriv(}. A template $\frac{d}{d\square}(\square)\big|_{\square=\square}$ appears.
+\item Press \kxt{} for the variable. The cursor jumps to the expression box by itself. Do not press \kr{} here: it would skip the box.
+\item Enter the expression. \alp{F4} \kenter{} pastes \Yone; or type the formula.
+\item Press \kr{} to move to the last box, type the $x$-value, \typ{2}, and press \kenter.
+\end{steps}
+\see{$-2.999999$. The exact value is $f'(2)=-3$.}
+\end{workflow}
+
+\begin{screens}{Numerical derivatives, good and bad.\label{fig:nderiv}}
+\shot{calc-home}{A derivative and an integral of \Yone{} in MathPrint.}\shotsep
+\shot{nderiv-sin-home}{Exact answers are $1$ and $e=2.718281828\ldots$}\shotsep
+\shot{nderiv-traps}{Two derivatives that do not exist, reported as if they did.}
+\end{screens}
+
+\subsubsection{Why the last digits are wrong}
+
+\scrtext{nDeriv(} does not differentiate. It computes the slope of a short chord through the point [S9],
+\[
+f'(x)\approx\frac{f(x+h)-f(x-h)}{2h}\qquad\text{with } h=0.001 .
+\]
+For a smooth function the error is about $\tfrac16h^2f'''(x)$, which for a cubic with $f'''=6$ is exactly $10^{-6}$:
+that is the stray $1$ in $-2.999999$ and in $12.000001$. So expect six or seven correct significant figures,
+never ten. \textbf{Round a numerical derivative to at most four or five significant figures}, and give the exact value whenever
+you can find it by hand.
+
+\begin{trap}[Trap: nDeriv answers even when there is no derivative]
+The chord formula never looks \emph{at} the point, only on either side of it. The right-hand screen of
+Figure~\ref{fig:nderiv} shows the consequences. $|x|$ has a corner at 0 and no derivative there, but the two sides are
+symmetric and the calculator reports $0$. $1/x$ is not even defined at 0, and the calculator reports $1\,000\,000$.
+Neither comes with a warning. Before trusting a numerical derivative, look at the graph near the point: a corner, a cusp,
+a jump, a vertical tangent or an asymptote means the number is meaningless.
+\end{trap}
+
+\begin{workflow}[label=wf:nderivclassic]{A more accurate derivative, in Classic mode}
+The MathPrint template has no place for the step size. Classic mode does.
+\begin{steps}
+\item \key{MODE}, select \scrtext{CLASSIC} \kenter, \snd{QUIT}. The status bar now ends in \scrtext{CL}.
+\item \key{MATH} \mi{8:nDeriv(} pastes the command as text. Type the arguments in the order
+      \emph{expression, variable, value, step}: \scrtext{nDeriv(X\textasciicircum{}3,X,2,1\EE-5)}.
+\item \kenter, then return to \scrtext{MATHPRINT} in \key{MODE}.
+\end{steps}
+\see{$12$ with the step $10^{-5}$, against $12.000001$ with the default step.}
+\end{workflow}
+
+\begin{screens}[0.31\linewidth]{Classic mode shows commands as text and accepts the optional last argument.}
+\shot{nderiv-classic}{The same derivative with and without a smaller step, and an integral in Classic syntax.}\shotsep
+\shot{math-menu2}{\key{MATH}, scrolled: \scrtext{nDeriv(}, \scrtext{fnInt(}, the summation template and the Numeric Solver.}
+\end{screens}
+
+\fastsafe{\key{MATH} \mi{8:nDeriv(} at the point, then round. Good for a quick check of a slope or a rate of change.}
+{Differentiate by hand and evaluate your own formula: \Yone{} holds $f$, you type $3X^2-12X+9$ and get exactly $-3$.
+Use \scrtext{nDeriv(} only to confirm that the two agree.}
+
+\subsection{Graphing a function with its derivative}
+
+\begin{workflow}[label=wf:fprime]{Graph and tabulate $f'$, and check a derivative found by hand}
+\begin{steps}
+\item \key{Y=}. On the \Ytwo{} line: \key{MATH} \mi{8:nDeriv(}, \kxt, \alp{F4} \kenter{} (for \Yone), \kr, \kxt, \kenter.
+      The line reads $\frac{d}{dX}($\Yone$)|_{X=X}$: the derivative of \Yone{} at whatever $x$ is being plotted.
+\item \key{GRAPH}. The derivative is drawn point by point, so it takes several seconds.
+\item On the \Ythree{} line type the derivative you found by hand, here \scrtext{3X\textsuperscript{2}-12X+9}.
+\item Deselect \Yone{} to keep the table narrow: put the cursor on its \scrtext{=} sign and press \kenter.
+\item \snd{TBLSET}: \scrtext{TblStart=0}, \scrtext{$\Delta$Tbl=1}. \snd{TABLE}.
+\end{steps}
+\see{the \Ytwo{} and \Ythree{} columns agreeing in every row, as in Figure~\ref{fig:fprime}. If they differ anywhere, your derivative is wrong.}
+\end{workflow}
+
+\begin{screens}{A function, its numerical derivative, and a hand derivative being checked.\label{fig:fprime}}
+\shot{yeq-check}{The \key{Y=} editor after step 4. \Yone{} is deselected: its \scrtext{=} is not highlighted.}\shotsep
+\shot{f-and-fprime}{$f$ (blue) and $f'$ (red). $f'$ is zero where $f$ turns and lowest where $f$ bends.}\shotsep
+\shot{table-check-derivative}{The check. \scrtext{1\EE-6} is the calculator's way of writing zero here.}
+\end{screens}
+
+Read the pair of graphs the way a question about ``the graph of the derivative'' expects:
+$f$ rises where $f'$ is above the axis and falls where it is below; $f$ has turning points where $f'$ crosses the axis
+($x=1$ and $x=3$); and $f$ has its point of inflection where $f'$ has its own turning point ($x=2$).
+
+\begin{tip}[Slow graph?]
+Every plotted point of a derivative or integral graph is a separate numerical calculation. Raise \scrtext{Xres} to 3 on the
+WINDOW screen, deselect functions you do not need, and turn \scrtext{Detect Asymptotes} off in \snd{FORMAT} for these graphs.
+\key{ON} stops a graph that is taking too long.
+\end{tip}
+
+\subsection{Definite integrals: fnInt and the graph tool}
+
+\begin{workflow}[label=wf:fnint]{A definite integral on the home screen}
+\begin{steps}
+\item \key{MATH} \mi{9:fnInt(}, or \alp{F2} \mi{4:fnInt(}. The template $\int_\square^\square(\square)\,d\square$ appears with the cursor on the lower limit.
+\item Type the lower limit \typ{0}, \kr, the upper limit \typ{3}, \kr.
+\item Enter the integrand (\alp{F4} \kenter{} for \Yone), \kr, then the variable \kxt, and press \kenter.
+\end{steps}
+\see{$\int_0^3 f(x)\,dx=9.75$.}
+\end{workflow}
+
+\begin{workflow}[label=wf:graphint]{The same integral on the graph, with shading}
+\begin{steps}
+\item \key{GRAPH} first, with both limits inside the window.
+\item \snd{CALC} \mi{7:$\int$f(x)dx}. If several functions are drawn, use \ku{} and \kd{} to choose the curve.
+\item At the first prompt type the lower limit, \typ{0} \kenter. At the second type the upper limit, \typ{3} \kenter.
+\item To remove the shading afterwards: \snd{DRAW} \mi{1:ClrDraw}.
+\end{steps}
+\see{the region shaded and \scrtext{$\int$f(x)dx=9.75} with \scrtext{[0,3]} at the bottom of the screen.}
+\end{workflow}
+
+\begin{screens}{The CALC menu and the two integral tools.\label{fig:integral}}
+\shot{calc-menu}{\snd{CALC} (the \key{TRACE} key).}\shotsep
+\shot{calc-integral}{$\int_0^3 f(x)\,dx$ on the graph.}\shotsep
+\shot{graph-int-sqrt}{$\int_0^1\sqrt{x}\,dx$ on the graph: $0.6666801$.}
+\end{screens}
+
+\begin{ftable}{The same integral, $\int_0^1\sqrt{x}\,dx=\tfrac23$, three ways.\label{tab:fnintvsgraph}}
+\begin{tabularx}{\linewidth}{@{}L{5.2cm}L{3.2cm}Y@{}}
+\toprule
+\thd{Method} & \thd{Result} & \thd{Comment}\\
+\midrule
+Exact & $0.666666666\ldots$ & By hand: $\bigl[\tfrac23x^{3/2}\bigr]_0^1$.\\
+\scrtext{fnInt(} on the home screen & $0.666666877$ & Six correct decimal places. Ten digits are shown, so the answer can be stored and reused.\\
+\snd{CALC} \mi{7:$\int$f(x)dx} on the graph & $0.6666801$ & Four correct decimal places. The graph tool works to a looser tolerance and shows fewer digits.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\dothis{Use \scrtext{fnInt(} for the number you write down, and the graph tool for the picture: which region, which
+side of the axis, roughly how big.}
+{Copy seven digits from the graph screen. For polynomials the two tools agree exactly, which hides the difference
+until the integrand has a square root, a logarithm or an exponential.}
+
+\begin{writeit}
+A calculator integral still needs working. Write the integral with its limits, state that technology was used if your
+course allows that, and give the value to the accuracy asked for:
+$\displaystyle\int_0^3\left(x^3-6x^2+9x+1\right)dx=9.75$. If the question says ``show that'' or ``hence find'', the antiderivative is
+required: $\left[\tfrac14x^4-2x^3+\tfrac92x^2+x\right]_0^3=9.75$.
+\end{writeit}
+
+\subsection{Turning points, zeros and inflections: the CALC menu}
+
+\begin{workflow}[label=wf:maxmin]{Local maximum or minimum on the graph}
+\begin{steps}
+\item \key{GRAPH}, then \snd{CALC} \mi{4:maximum} (or \mi{3:minimum}).
+\item \scrtext{Left Bound?} Type an $x$-value to the left of the turning point, \typ{0} \kenter. Typing is quicker and more exact than arrowing.
+\item \scrtext{Right Bound?} Type a value to the right, \typ{2} \kenter.
+\item \scrtext{Guess?} Press \kenter.
+\end{steps}
+\see{\scrtext{Maximum X=1 Y=5}. With bounds 2 and 4, \mi{3:minimum} gives \scrtext{X=3.0000007 Y=1}.}
+\end{workflow}
+
+\begin{screens}{Finding the features of $f$.\label{fig:calc}}
+\shot{calc-max-prompt}{The first prompt. The equation of the selected curve is shown at the top.}\shotsep
+\shot{calc-max}{The local maximum $(1,5)$.}\shotsep
+\shot{calc-min}{The local minimum. \scrtext{3.0000007} means 3.}
+\end{screens}
+
+\begin{trap}
+The search is numerical, so it stops close to the answer, not on it. \scrtext{X=3.0000007} is 3, and \scrtext{X=2.0000091} is 2.
+Do not copy such values. Round them, and confirm the exact value from $f'(x)=0$ whenever the algebra is possible.
+\end{trap}
+
+\fastsafe{\snd{CALC} \mi{4:maximum} and \mi{3:minimum} on the graph of $f$. Eight key presses per point, and you see where the point is.}
+{Solve $f'(x)=0$. By hand: $3x^2-12x+9=0$, so $x=1$ or $x=3$; then classify with the sign of $f'$ on each side, or with $f''$.
+On the calculator: graph the derivative (Workflow~\ref{wf:fprime}) and use \snd{CALC} \mi{2:zero} on it. This is the method that earns the marks.}
+
+\begin{ftable}{The rest of the CALC menu, for $f(x)=x^3-6x^2+9x+1$.\label{tab:calcmenu}}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}L{5.7cm}Y@{}}
+\toprule
+\thd{Task} & \thd{Keys} & \thd{Result}\\
+\midrule
+Value of $f$ at a point & \snd{CALC} \mi{1:value}, \typ{2} \kenter. Or \key{TRACE}, \typ{2} \kenter. & $f(2)=3$\\
+$x$-intercept & \snd{CALC} \mi{2:zero}, bounds \typ{-1} and \typ{0}, \kenter & \scrtext{Zero X=-0.103803 Y=0}\\
+Gradient at a point & \snd{CALC} \mi{6:dy/dx}, \typ{2} \kenter & \scrtext{dy/dx=-2.999999}, that is $-3$\\
+Tangent line & \snd{DRAW} \mi{5:Tangent(}, \typ{2} \kenter & \scrtext{y=-2.999999X+8.999998}, that is $y=-3x+9$\\
+Point of inflection & \snd{CALC} \mi{3:minimum} on the graph of $f'$ (\Ytwo) & \scrtext{X=2.0000091 Y=-2.999999}, so $x=2$\\
+Second derivative & \Yfour$=\frac{d}{dX}($\Ytwo$)|_{X=X}$, then \Yfour\typ{(2)} & $0$ at $x=2$, and $6$ at $x=3$\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{screens}{Zeros, tangents and inflections.\label{fig:calc2}}
+\shot{calc-zero}{\mi{2:zero}.}\shotsep
+\shot{tangent}{\scrtext{Tangent(} draws the line and prints its equation.}\shotsep
+\shot{calc-inflection}{The minimum of $f'$ (red) locates the inflection of $f$.}
+\end{screens}
+
+\begin{writeit}[Point of inflection]
+$f''(x)=6x-12=0$ gives $x=2$, and $f''$ changes sign there (negative before, positive after), so $(2,3)$ is a point of
+inflection. The sign change is part of the answer; $f''(2)=0$ alone is not enough.
+\end{writeit}
+
+\subsection{Areas}
+
+A definite integral counts area below the axis as negative. An \emph{area} question wants the total, so either
+split the integral at the zeros or integrate the absolute value. \scrtext{abs(} is \key{MATH} \kr{} \tab{NUM} \mi{1:abs(}, or
+\alp{F2} \mi{1:abs(}.
+
+\begin{screens}[0.31\linewidth]{Signed and unsigned.\label{fig:abs}}
+\shot{abs-integral-home}{For $v(t)=t^2-4t+3$ on $[0,4]$: displacement $\tfrac43$, distance travelled $4$.}\shotsep
+\shot{calc2-apps-home}{A volume of revolution and an arc length (Table~\ref{tab:calc2apps}).}
+\end{screens}
+
+\begin{workflow}[label=wf:areabetween]{Area between two curves}
+The example is the region between \Yone\scrtext{=X\textsuperscript{2}} and \Ytwo\scrtext{=X+2}, with the window
+\scrtext{Xmin=-3}, \scrtext{Xmax=4}, \scrtext{Ymin=-2}, \scrtext{Ymax=7}.
+\begin{steps}
+\item \key{GRAPH}, then \snd{CALC} \mi{5:intersect}. Press \kenter{} for \scrtext{First curve?} and again for \scrtext{Second curve?}.
+\item \scrtext{Guess?} Type an $x$-value near the left-hand crossing, \typ{-1} \kenter. The result is \scrtext{Intersection X=-1 Y=1}.
+\item Store it at once: \snd{QUIT}, then \kxt{} \ksto{} \alp{A} \kenter. After any CALC result, \scrtext{X} holds the $x$-coordinate to full precision.
+\item Repeat for the right-hand crossing with a guess of \typ{2}, and store it in \scrtext{B}.
+\item \key{MATH} \mi{9:fnInt(} with limits \scrtext{A} and \scrtext{B} and the integrand \Ytwo\,\key{--}\,\Yone{} (upper curve minus lower curve).
+\item For the picture: \snd{DRAW} \mi{7:Shade(}, then \Yone\,\key{,}\,\Ytwo\,\key{,}\,\typ{-1,2)} \kenter. The order is lower function, upper function, left, right.
+\end{steps}
+\see{an area of $4.5$.}
+\end{workflow}
+
+\begin{screens}{Area between $y=x^2$ and $y=x+2$.\label{fig:areabetween}}
+\shot{intersect}{Step 2.}\shotsep
+\shot{area-between-home}{Step 5.}\shotsep
+\shot{area-between}{Step 6.}
+\end{screens}
+
+\begin{tip}
+If you are not sure which curve is on top, or the curves cross inside the interval, integrate
+\scrtext{abs(Y\textsubscript{2}-Y\textsubscript{1})}. It gives the total enclosed area whichever way round they are. On paper, split the
+integral at each crossing instead.
+\end{tip}
+
+\subsection{The antiderivative as a graph}
+
+\begin{workflow}[label=wf:antideriv]{Graph $F(x)=\int_0^x f(t)\,dt$ and check an antiderivative}
+\begin{steps}
+\item \key{Y=}. On an empty line: \key{MATH} \mi{9:fnInt(}, lower limit \typ{0}, \kr, upper limit \kxt, \kr.
+\item Integrand: \alp{F4} \kenter{} \typ{(} \alp{T} \typ{)}, which is \Yone\scrtext{(T)}. \kr. Variable: \alp{T}. \kenter.
+      The letter must be different from \scrtext{X}, because \scrtext{X} is now the upper limit.
+\item Set \scrtext{Xres=3} in \key{WINDOW}, widen \scrtext{Ymax} to 26, and press \key{GRAPH}.
+\item To check an antiderivative found by hand, type it on the next line with the constant chosen so that $F(0)=0$, and compare the two in \snd{TABLE}.
+\end{steps}
+\see{a curve through the origin that rises to $9.75$ at $x=3$, the value of $\int_0^3 f$.}
+\end{workflow}
+
+\begin{screens}{An antiderivative without algebra.\label{fig:antideriv}}
+\shot{yeq-four}{Derivative, antiderivative and second derivative of \Yone, all numerical.}\shotsep
+\shot{f-and-antiderivative}{$f$ (blue) and $F$ (red), on $-1\le x\le5$, $-6\le y\le26$.}\shotsep
+\shot{y3y4-home}{Values of the functions in the left-hand screen.}
+\end{screens}
+
+The graph shows the connection that the Fundamental Theorem states: $F$ is flat where $f$ is zero, rises where $f$ is
+positive, and is steepest where $f$ is largest. Any other antiderivative is this curve moved up or down by a constant.
+
+\subsection{Other Calculus 2 jobs}
+
+\begin{ftable}{Applications of integration, each as one line. Results are from the calculator.\label{tab:calc2apps}}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}L{4.1cm}L{4.6cm}Y@{}}
+\toprule
+\thd{Quantity} & \thd{Formula} & \thd{Example typed} & \thd{Result}\\
+\midrule
+Average value of $f$ on $[a,b]$ & $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$ & \scrtext{fnInt(Y\textsubscript{1},X,0,3)/3} & $3.25$\\[9pt]
+Average rate of change & $\dfrac{f(b)-f(a)}{b-a}$ & \scrtext{(Y\textsubscript{1}(3)-Y\textsubscript{1}(1))/(3-1)} & $-2$\\[7pt]
+Displacement, from velocity $v$ & $\displaystyle\int_a^b v(t)\,dt$ & \scrtext{fnInt(X\textsuperscript{2}-4X+3,X,0,4)} & $1.333333333$\\
+Distance travelled & $\displaystyle\int_a^b |v(t)|\,dt$ & \scrtext{fnInt(abs(X\textsuperscript{2}-4X+3),X,0,4)} & $4$\\
+Volume, rotation about the $x$-axis & $\pi\displaystyle\int_a^b [f(x)]^2\,dx$ & \scrtext{$\pi$fnInt($\surd$(X)\textsuperscript{2},X,0,4)} & $25.13274123$\\
+Arc length & $\displaystyle\int_a^b\sqrt{1+[f'(x)]^2}\,dx$ & \scrtext{fnInt($\surd$(1+4X\textsuperscript{2}),X,0,1)} & $1.478942858$\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+The volume is that of $y=\sqrt{x}$ on $[0,4]$, exactly $8\pi$. The arc length is that of $y=x^2$ on $[0,1]$, with
+$f'(x)=2x$ worked out by hand and typed in. Keep the hand derivative inside the square root: nesting \scrtext{nDeriv(} inside
+\scrtext{fnInt(} works but is slow and less accurate.
+
+\subsubsection{Improper integrals}
+
+\begin{trap}[Trap: infinity is not 1\EE99 for fnInt]
+In distribution commands \scrtext{1\EE99} is a safe stand-in for infinity. In \scrtext{fnInt(} it is not. The numerical method samples
+the integrand at a handful of points spread over the whole interval; on an interval $10^{99}$ wide every sample of
+$e^{-x}$ is zero, and the calculator returns $0$ for an integral whose value is $1$ (Figure~\ref{fig:improper}). There is no error message.
+\end{trap}
+
+\dothis{Use a moderate upper limit and increase it until the answer stops changing:
+$\int_0^{20}e^{-x}dx$, then $\int_0^{100}e^{-x}dx$. Then prove convergence on paper with a limit.}
+{Type \scrtext{1\EE99} as a limit of \scrtext{fnInt(}, or treat a number that seems to have settled as proof.
+A slowly divergent integral can look settled over every range you try. Convergence is shown with a limit, on paper.}
+
+\begin{screens}{Numerical integration at its limits.\label{fig:improper}}
+\shot{improper-home}{A correct answer and a silently wrong one.}\shotsep
+\shot{err-tolerance}{$\int_{-1}^{2}x^{-2}\,dx$ does not exist. This error is the calculator saying so.}\shotsep
+\shot{err-divide-by-0}{$\int_{-1}^{1}x^{-2}\,dx$: the method sampled $x=0$.}
+\end{screens}
+
+An integrand that is unbounded \emph{inside} or \emph{at the end of} the interval gives one of three outcomes, none of them reliable:
+\scrtext{ERROR: DIVIDE BY 0}, \scrtext{ERROR: TOLERANCE NOT MET}, or a plausible number. For example
+\scrtext{fnInt(1/$\surd$(X),X,0,1)} returns $1.999994424$ for an integral that equals exactly $2$. Treat every such integral by hand.
+
+\subsubsection{Sums, Riemann sums and series}
+
+\begin{ftable}{Sums. \scrtext{sum(} is under \snd{LIST} \tab{MATH}, \scrtext{seq(} under \snd{LIST} \tab{OPS}.\label{tab:sums}}
+\begin{tabularx}{\linewidth}{@{}L{4.3cm}L{6.0cm}Y@{}}
+\toprule
+\thd{Task} & \thd{Type} & \thd{Result}\\
+\midrule
+Partial sum of a series & \key{MATH} \mi{0:summation $\Sigma$(}: index \alp{N}, then \typ{1}, \kr, \typ{100}, \kr, \scrtext{1/N\textsuperscript{2}} & $\sum_{n=1}^{100}\frac{1}{n^2}=1.6349839$\\
+Left Riemann sum of $f$ on $[0,3]$, six strips & \scrtext{.5sum(seq(Y\textsubscript{1}(X),X,0,2.5,.5))} & $9.5625$\\
+Right Riemann sum, six strips & \scrtext{.5sum(seq(Y\textsubscript{1}(X),X,.5,3,.5))} & $9.5625$\\
+Trapezoidal and Simpson's rule & Program \scrtext{NUMINT} (Section~\ref{sec:programs}) with $A=0$, $B=3$, $N=6$ & $9.5625$ and $9.75$\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{screens}{Sums on the home screen and by program.\label{fig:sums}}
+\shot{series-home}{The summation template. The index letter is typed first and the cursor then moves on by itself.}\shotsep
+\shot{riemann-home}{A left Riemann sum. The \scrtext{seq(} wizard builds the inner command.}\shotsep
+\shot{prg-numint-cubic}{\scrtext{NUMINT} on the same integral.}
+\end{screens}
+
+The left and right sums are equal here only because $f(0)=f(3)$. Simpson's rule is exact for a cubic, which is why it
+returns $9.75$. A partial sum that settles down suggests convergence and never proves it: the
+harmonic series passes the same eyeball test for a long time.
+
+\subsection{Windows for calculus graphs}
+
+\begin{screens}{The same function, \Yone\scrtext{=Xe\textasciicircum(-X)}, in two windows.\label{fig:window}}
+\shot{window-bad}{\scrtext{ZStandard}: the interesting part is one pixel high.}\shotsep
+\shot{window-good}{$-1\le x\le6$, $-0.2\le y\le0.5$.}\shotsep
+\shot{window-good-max}{Now \mi{4:maximum} can be used: $(1,\,1/e)$.}
+\end{screens}
+
+\begin{ftable}{Choosing a window.\label{tab:windows}}
+\begin{tabularx}{\linewidth}{@{}L{4.9cm}Y@{}}
+\toprule
+\thd{Situation} & \thd{What to do}\\
+\midrule
+The question gives a domain & Type it as \scrtext{Xmin} and \scrtext{Xmax}, then \key{ZOOM} \mi{0:ZoomFit}.\\
+No idea of the scale & \snd{TABLE} first. The $y$-values tell you \scrtext{Ymin} and \scrtext{Ymax}.\\
+Small features (a hump of height 0.4) & Set \scrtext{Ymin} and \scrtext{Ymax} by hand, a little beyond the values in the table.\\
+$f$ and $f'$ on one screen & Their sizes often differ. Use \mi{0:ZoomFit}, or graph them one at a time.\\
+An integral is to be shaded & Both limits must lie between \scrtext{Xmin} and \scrtext{Xmax}, and the $x$-axis must be visible.\\
+Trigonometric functions & \key{ZOOM} \mi{7:ZTrig} in \scrtext{RADIAN} mode puts the ticks at multiples of $\pi/2$.\\
+A vertical asymptote & Limit \scrtext{Ymin} and \scrtext{Ymax} to about $\pm10$ and keep \scrtext{Detect Asymptotes} on.\\
+The axes have vanished & They are outside the window. Include 0 in both ranges, or accept it and label your sketch.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection{Checking algebra with the calculator}\label{sec:checking}
+
+The best use of a non-CAS calculator in a calculus course is as an independent check on hand working. Each
+check below takes under a minute.
+
+\begin{ftable}{Independent checks.\label{tab:checks}}
+\begin{tabularx}{\linewidth}{@{}L{4.1cm}Y@{}}
+\toprule
+\thd{You found by hand} & \thd{Check}\\
+\midrule
+A derivative $g(x)$ of $f$ & \Yone$=f$, \Ytwo$=$ \scrtext{nDeriv(} of \Yone, \Ythree$=g$. Compare \Ytwo{} and \Ythree{} in the table (Workflow~\ref{wf:fprime}).\\
+An antiderivative $G(x)$ of $f$ & Differentiate it numerically and compare with $f$: \Yone$=f$, \Ytwo$=G$, \Ythree$=$ \scrtext{nDeriv(} of \Ytwo. The \Yone{} and \Ythree{} columns should agree.\\
+A definite integral & \scrtext{fnInt(} with the same limits. Compare to four or five significant figures.\\
+An integration by parts or by substitution & Evaluate your final antiderivative at the limits, then compare with \scrtext{fnInt(} of the \emph{original} integrand.\\
+A stationary point $(a,b)$ & \Yone\typ{(a)} should give $b$, and \scrtext{nDeriv(} at $a$ should give $0$ (it will show something like \scrtext{1\EE-6}).\\
+A solution of $f(x)=k$ & \Ytwo$=k$ and \snd{CALC} \mi{5:intersect}; or the Numeric Solver (Workflow~\ref{wf:median}).\\
+An area between curves & Workflow~\ref{wf:areabetween}.\\
+A limit, or the sum of a series & Tabulate values approaching the limit, or partial sums. This supports an answer; it does not prove one.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{tip}
+For the antiderivative check, test at $x$-values that are not special: 0.7, 1.3, 2.9. Two different functions can easily
+agree at 0 and 1.
+\end{tip}
+
+\subsection{Calculus traps in one place}
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{5.5cm}Y@{}}
+\toprule
+\thd{Trap} & \thd{What happens, and the fix}\\
+\midrule
+\scrtext{DEGREE} mode & The derivative of $\sin x$ at 0 comes out as $0.01745$ instead of $1$. Every trigonometric derivative and integral is wrong by the same kind of factor. Set \scrtext{RADIAN}.\\
+\scrtext{nDeriv(} at a corner or asymptote & A confident wrong number. Look at the graph first.\\
+\scrtext{fnInt(} to \scrtext{1\EE99} & Returns 0 or nonsense. Use a moderate limit.\\
+Integral across an asymptote & An error, or a wrong number. The integral is improper: do it by hand.\\
+Area where the curve dips below the axis & \scrtext{fnInt(} gives the signed total. Use \scrtext{abs(} or split at the zeros.\\
+Digits copied from the graph screen & Fewer and less accurate than \scrtext{fnInt(}. Use the home screen for answers.\\
+\scrtext{X=3.0000007}, \scrtext{1\EE-6}, \scrtext{-2.999999} & Numerical noise. Write $3$, $0$ and $-3$.\\
+The wrong variable in a template & $\int(\ldots T\ldots)\,dX$ treats $T$ as a constant. The letter after $d$ must match the letter in the integrand.\\
+A function defined in terms of itself & \scrtext{ERROR: ILLEGAL NEST}. \Yone{} cannot appear in its own formula.\\
+\scrtext{-X\textsuperscript{2}} when $(-x)^2$ was meant & The calculator squares first. Type the brackets.\\
+\scrtext{ERROR: DIMENSION MISMATCH} when graphing & A statistics plot is still on. \snd{STAT PLOT} \mi{4:PlotsOff} \kenter.\\
+\scrtext{ERROR: NO SIGN CHANGE} from \mi{2:zero} & There is no zero between your bounds. Look at the graph and move them.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}

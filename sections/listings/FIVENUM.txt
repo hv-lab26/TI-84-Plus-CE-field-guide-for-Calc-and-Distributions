@@ -1,0 +1,18 @@
+ClrHome
+1-Var Stats L1
+Q3-Q1->I
+Q1-1.5I->L
+Q3+1.5I->U
+Disp "FIVE NUMBER SUMMARY"
+Disp {minX,Q1,Med,Q3,maxX}
+Disp "IQR AND FENCES"
+Disp {I,L,U}
+0->C
+For(K,1,dim(L1))
+If L1(K)<L or L1(K)>U
+Then
+C+1->C
+Disp L1(K)
+End
+End
+Disp "OUTLIERS FOUND",C

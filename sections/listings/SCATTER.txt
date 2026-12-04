@@ -1,0 +1,4 @@
+PlotsOff 
+FnOn 1
+Plot1(Scatter,L1,L2,[box])
+ZoomStat

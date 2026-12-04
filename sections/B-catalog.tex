@@ -1,0 +1,67 @@
+\newsection{Commands worth knowing}\label{app:catalog}
+
+\snd{CATALOG} lists every command the calculator has, alphabetically. Almost all the useful ones are also on a
+menu, which is quicker. This table gives the menu, the arguments in order (square brackets mark optional ones),
+and the reason to care. On the calculator, \key{+} on any highlighted command shows the same argument list.
+
+\newcommand{\cgroup}[1]{\multicolumn{3}{@{}l}{\rule{0pt}{1.5em}\sffamily\bfseries\color{accent}#1}\\}
+
+{\tablefont\footnotesize\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}L{5.6cm}L{3.3cm}Z{5.6cm+3.3cm+4\tabcolsep}@{}}
+\toprule
+\thd{Command and arguments} & \thd{Menu} & \thd{Use}\\
+\midrule
+\endhead
+\cgroup{Lists and data}
+\scrtext{SortA(list[,list2,\dots])}, \scrtext{SortD(} & \key{STAT} 2, 3 & Sort ascending or descending. Extra lists are carried along.\\
+\scrtext{ClrList list1[,list2,\dots]} & \key{STAT} 4 & Empty named lists without removing them from the editor.\\
+\scrtext{SetUpEditor} & \key{STAT} 5 & Restore \Lone{} to L\textsubscript{6} in the list editor.\\
+\scrtext{ClrAllLists} & \snd{MEM} 4 & Empty every list at once.\\
+\scrtext{seq(expr,var,start,end[,step])} & \snd{LIST} \tab{OPS} 5 & Build a list from a formula.\\
+\scrtext{cumSum(list)}, \scrtext{$\Delta$List(list)} & \snd{LIST} \tab{OPS} 6, 7 & Running totals; differences between neighbours.\\
+\scrtext{dim(list)} & \snd{LIST} \tab{OPS} 3 & The number of entries.\\
+\scrtext{augment(listA,listB)} & \snd{LIST} \tab{OPS} 9 & Join two lists end to end.\\
+\scrtext{mean(list[,freq])}, \scrtext{median(} & \snd{LIST} \tab{MATH} 3, 4 & One statistic on the home screen.\\
+\scrtext{sum(list)}, \scrtext{min(}, \scrtext{max(} & \snd{LIST} \tab{MATH} 5, 1, 2 & Totals and extremes of a list.\\
+\scrtext{stdDev(list[,freq])}, \scrtext{variance(} & \snd{LIST} \tab{MATH} 7, 8 & \emph{Sample} standard deviation and variance.\\
+\cgroup{Statistics}
+\scrtext{1-Var Stats [list,freq]} & \key{STAT} \tab{CALC} 1 & Section~\ref{sec:univariate}.\\
+\scrtext{2-Var Stats [xlist,ylist,freq]} & \key{STAT} \tab{CALC} 2 & Means, standard deviations and sums for paired data.\\
+\scrtext{LinReg(a+bx) [x,y,freq,Y\textsubscript{1}]} & \key{STAT} \tab{CALC} 8 & Least squares line, slope \scrtext{b}. Item 4 is the same with slope \scrtext{a}.\\
+\scrtext{QuadReg}, \scrtext{LnReg}, \scrtext{ExpReg}, \scrtext{PwrReg} & \key{STAT} \tab{CALC} 5, 9, 0, A & Other models (Table~\ref{tab:models}).\\
+\scrtext{LinRegTTest} & \key{STAT} \tab{TESTS} F & Adds $s$, $t$ and a $p$-value to the regression.\\
+\scrtext{DiagnosticOn}, \scrtext{DiagnosticOff} & Catalog; or \key{MODE} & Show or hide $r$ and $r^2$.\\
+\scrtext{PlotsOff}, \scrtext{PlotsOn} & \snd{STAT PLOT} 4, 5 & Switch every statistics plot off or on.\\
+\scrtext{ZoomStat} & \key{ZOOM} 9 & Fit the window to the plotted data.\\
+\cgroup{Probability}
+\scrtext{n nCr r}, \scrtext{n nPr r}, \scrtext{n!} & \key{MATH} \tab{PROB} 3, 2, 4 & Combinations, permutations, factorial.\\
+\scrtext{binompdf(n,p[,x])} & \snd{DISTR} A & $P(X=x)$. Without $x$: the whole distribution as a list.\\
+\scrtext{binomcdf(n,p[,x])} & \snd{DISTR} B & $P(X\le x)$.\\
+\scrtext{invBinom(area,n,p)} & \snd{DISTR} C & Smallest $x$ with $P(X\le x)\ge$ area.\\
+\scrtext{normalcdf(lower,upper[,$\mu$,$\sigma$])} & \snd{DISTR} 2 & Area under a normal curve between two values.\\
+\scrtext{invNorm(area[,$\mu$,$\sigma$,tail])} & \snd{DISTR} 3 & The value with the given area to its left (or as \scrtext{tail} says).\\
+\scrtext{normalpdf(x[,$\mu$,$\sigma$])} & \snd{DISTR} 1 & Height of the normal curve. For graphing only.\\
+\scrtext{ShadeNorm(lower,upper[,$\mu$,$\sigma$])} & \snd{DISTR} \tab{DRAW} 1 & Draw and shade a normal probability.\\
+\scrtext{poissonpdf(}, \scrtext{geometpdf(} and their \scrtext{cdf} forms & \snd{DISTR} D to G & Poisson and geometric distributions, used like the binomial pair.\\
+\scrtext{randInt(lower,upper[,n])} & \key{MATH} \tab{PROB} 5 & Random whole numbers.\\
+\scrtext{randBin(n,p[,sims])}, \scrtext{randNorm($\mu$,$\sigma$[,n])} & \key{MATH} \tab{PROB} 7, 6 & Simulated binomial and normal values.\\
+\cgroup{Calculus and algebra}
+\scrtext{nDeriv(expr,var,value[,h])} & \key{MATH} 8 & Numerical derivative at a point. \scrtext{h} only in Classic mode.\\
+\scrtext{fnInt(expr,var,lower,upper[,tol])} & \key{MATH} 9 & Numerical definite integral. \scrtext{tol} only in Classic mode.\\
+\scrtext{fMin(expr,var,lower,upper)}, \scrtext{fMax(} & \key{MATH} 6, 7 & The $x$-value of a minimum or maximum on an interval.\\
+\scrtext{$\Sigma$(expr,var,lower,upper)} & \key{MATH} 0 & A finite sum.\\
+\scrtext{logBASE(value,base)} & \key{MATH} A & Logarithm to any base.\\
+\scrtext{abs(value)}, \scrtext{round(value[,places])} & \key{MATH} \tab{NUM} 1, 2 & Absolute value; rounding inside a calculation.\\
+Numeric Solver & \key{MATH} C & Solve any equation in one unknown from a starting guess.\\
+\scrtext{$\blacktriangleright$Frac}, \scrtext{$\blacktriangleright$Dec} & \key{MATH} 1, 2 & Convert the last answer.\\
+\scrtext{value}, \scrtext{zero}, \scrtext{minimum}, \scrtext{maximum}, \scrtext{intersect}, \scrtext{dy/dx}, \scrtext{$\int$f(x)dx} & \snd{CALC} 1 to 7 & Graph tools (Section~\ref{sec:calculus}).\\
+\scrtext{Tangent(expr,value)} & \snd{DRAW} 5 & Draw a tangent and show its equation.\\
+\scrtext{Shade(lower,upper[,left,right])} & \snd{DRAW} 7 & Shade between two functions.\\
+\scrtext{ClrDraw} & \snd{DRAW} 1 & Remove tangents, shading and other drawings.\\
+\scrtext{FnOff [n]}, \scrtext{FnOn [n]} & \key{VARS} \tab{Y-VARS} 4 & Deselect or select functions without deleting them.\\
+\scrtext{ZStandard}, \scrtext{ZoomFit}, \scrtext{ZTrig} & \key{ZOOM} 6, 0, 7 & Standard window; fit $y$ to the curve; trigonometric window.\\
+\cgroup{Memory}
+\scrtext{Archive name}, \scrtext{UnArchive name} & \snd{MEM} 5, 6 & Move a program or list to or from protected storage.\\
+\scrtext{Clear Entries} & \snd{MEM} 3 & Wipe the home screen history.\\
+\bottomrule
+\end{longtable}}

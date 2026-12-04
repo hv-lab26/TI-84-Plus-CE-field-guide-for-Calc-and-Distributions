@@ -1,0 +1,12 @@
+Prompt A,B,N
+ClrHome
+(B-A)/N->H
+sum(seq(Y1(A+K*H),K,1,N-1,1))->S
+H*((Y1(A)+Y1(B))/2+S)->T
+Disp "TRAPEZOID",T
+If fPart(N/2)=0
+Then
+sum(seq(Y1(A+K*H),K,1,N-1,2))->D
+H/3*(Y1(A)+Y1(B)+4D+2(S-D))->P
+Disp "SIMPSON",P
+End

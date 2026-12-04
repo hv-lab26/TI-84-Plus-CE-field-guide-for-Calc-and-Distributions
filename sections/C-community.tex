@@ -1,0 +1,40 @@
+\newsection{Programs and help from elsewhere}\label{app:community}
+
+The five programs in Section~\ref{sec:programs} cover what this guide needs. If you want more, these are the places
+to look, with a warning about each.
+
+\begin{ftable}{}
+\begin{tabularx}{\linewidth}{@{}L{4.2cm}Y@{}}
+\toprule
+\thd{Source} & \thd{What it offers, and what to watch}\\
+\midrule
+Texas Instruments, \url{https://education.ti.com} & TI Connect CE, operating system updates, the guidebook and eGuide, and classroom activities with ready-made programs. The official reference for anything this guide says about menus. Update the operating system only when you have time to relearn where things are; menu numbers do change.\\
+ticalc.org & The oldest archive of calculator programs, with a section for the TI-84 Plus CE. Quality varies from excellent to abandoned. Read the description and the comments before trusting a program.\\
+Cemetech (\texttt{cemetech.net}) & An active community with an archive, forums, and an online editor for TI-BASIC source. A good place to ask why a program fails.\\
+TI-Basic Developer (\texttt{tibasicdev.wikidot.com}) & A reference for every TI-BASIC command, with its token location, quirks and timings. Useful when a listing uses a command you cannot find.\\
+Your teacher and classmates & Programs passed around a class are usually written for exactly your course. They are also where mistyped and outdated programs spread, so test them.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection*{Before you load anyone else's program}
+
+\begin{itemize}
+\item \textbf{Prefer TI-BASIC that you can read.} Open the program in the editor and follow what it does. If you cannot explain a
+      program's answer, you cannot defend it in your working.
+\item \textbf{Test it on a problem whose answer you know,} such as the worked examples in this guide.
+\item \textbf{Check what it overwrites.} Many programs store into \Lone{} to L\textsubscript{6}, \Yone, or the lettered variables without saying so.
+\item \textbf{Assembly and C programs do not run on current calculators.} Operating system versions from about 5.5 onwards removed that
+      ability, and games and ``shells'' that depend on it will not start. Methods that re-enable it exist; they
+      are a reliable way to fall foul of an examination rule, and this guide does not use them.
+\item \textbf{Programs written for the TI-84 Plus CE do not transfer directly to the TI-84 Evo,} and the older monochrome TI-84 Plus
+      lacks the colour and MathPrint commands that CE programs often use. [S11]
+\item \textbf{A program is not a substitute for the method.} Every authority in Table~\ref{tab:allowed} that clears memory is in effect
+      examining the manual workflow.
+\end{itemize}
+
+\subsection*{What is worth writing yourself}
+
+Short programs that chain steps you already understand: the five in Section~\ref{sec:programs}; a quadratic formula program
+that prints the discriminant as well as the roots; a program that sets your preferred window and format; a left, right and
+midpoint Riemann sum built on \scrtext{NUMINT}. Writing them teaches the workflow better than using them does.

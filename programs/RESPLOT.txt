@@ -1,0 +1,5 @@
+LinReg(a+bx) L₁,L₂,Y₁
+FnOff 
+PlotsOff 
+Plot2(Scatter,L₁,ʟRESID,□)
+ZoomStat

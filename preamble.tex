@@ -1,0 +1,217 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}                 % Palatino text + matching maths
+\usepackage[scaled=0.92]{helvet}      % sans for keys, headings, labels
+\renewcommand{\ttdefault}{lmtt}       % Latin Modern Mono for screen text and code
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.05cm,top=2.3cm,bottom=2.4cm,headheight=19pt]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array,booktabs,tabularx,longtable,multirow}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{listings}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+            pdftitle={TI-84 Plus CE Field Guide: Calculus 2 and Statistics}]{hyperref}
+
+\linespread{1.04}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.15em minus 0.1em}
+\raggedbottom
+\emergencystretch=2em
+\widowpenalty=10000 \clubpenalty=10000
+
+\definecolor{keydark}{HTML}{2E3640}   % ordinary keys
+\definecolor{keysecond}{HTML}{3F97CE} % the 2nd key and blue legends
+\definecolor{keyalpha}{HTML}{5FA83B}  % the alpha key and green legends
+\definecolor{accent}{HTML}{0F5C8C}
+\definecolor{accentsoft}{HTML}{E8F1F7}
+\definecolor{trapred}{HTML}{BF3F25}
+\definecolor{trapsoft}{HTML}{FBECE8}
+\definecolor{tipgreen}{HTML}{1E7A62}
+\definecolor{tipsoft}{HTML}{E7F4F0}
+\definecolor{writepurple}{HTML}{6A4A9C}
+\definecolor{writesoft}{HTML}{F0ECF7}
+\definecolor{noteamber}{HTML}{9A6A00}
+\definecolor{notesoft}{HTML}{FBF4DF}
+\definecolor{screengrey}{HTML}{F3F4F5}
+\definecolor{rulegrey}{HTML}{C9CED3}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{black!60}TI-84 Plus CE Field Guide}
+\fancyhead[R]{\sffamily\footnotesize\color{black!60}\nouppercase{\leftmark}}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegrey}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{accent}}{\thesection}{0.7em}{}[{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{0pt}{1.1em}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{black!85}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.3em}{0.35em}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{accent}}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{0.9em}{0.1em}
+\newcommand{\newsection}[1]{\clearpage\section{#1}}
+
+\captionsetup{font={small,sf},labelfont={bf,color=accent},skip=5pt,justification=centering,hypcap=false}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.15em,topsep=0.25em,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.25em,parsep=0pt}
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label={\sffamily\bfseries\small\color{accent}\arabic*},leftmargin=1.5em,
+                itemsep=0.32em,topsep=0.2em,parsep=0pt}
+
+\newcommand{\keyfont}{\sffamily\bfseries\fontsize{6.9}{7.4}\selectfont}
+\newcommand{\keyfill}[2]{{\setlength{\fboxsep}{1.9pt}\colorbox{#1}{\textcolor{white}{\keyfont\hspace{0.7pt}#2\hspace{0.7pt}}}}}
+\newcommand{\keyline}[3]{{\setlength{\fboxsep}{1.4pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{#1}{white}{\textcolor{#2}{\keyfont\hspace{0.7pt}#3\hspace{0.7pt}}}}}
+\newcommand{\keybox}[1]{\keyfill{keydark}{#1}}
+\newcommand{\key}[1]{\keyfill{keydark}{#1}}
+\newcommand{\knd}{\keyfill{keysecond}{2nd}}
+\newcommand{\kal}{\keyfill{keyalpha}{alpha}}
+\newcommand{\snd}[1]{\knd\hspace{1.2pt}\keyline{keysecond}{keysecond!80!black}{#1}}
+\newcommand{\alp}[1]{\kal\hspace{1.2pt}\keyline{keyalpha}{keyalpha!70!black}{#1}}
+\newcommand{\ku}{\keybox{$\blacktriangle$}}
+\newcommand{\kd}{\keybox{$\blacktriangledown$}}
+\newcommand{\kl}{\keybox{$\blacktriangleleft$}}
+\newcommand{\kr}{\keybox{$\blacktriangleright$}}
+\newcommand{\kenter}{\key{ENTER}}
+\newcommand{\kxt}{\key{X,T,$\theta$,n}}
+\newcommand{\kneg}{\key{(--)}}
+\newcommand{\ksto}{\key{STO$\blacktriangleright$}}
+\newcommand{\typ}[1]{\texttt{\bfseries #1}}
+\newcommand{\mi}[1]{\colorbox{screengrey}{\rule[-0.22em]{0pt}{0.95em}\texttt{\small #1}}}
+\newcommand{\tab}[1]{\colorbox{keydark}{\rule[-0.22em]{0pt}{0.95em}\textcolor{white}{\texttt{\small\bfseries #1}}}}
+\newcommand{\cmd}[1]{\texttt{\bfseries #1}}
+\newcommand{\scrtext}[1]{\texttt{#1}}
+\newcommand{\then}{\,{\color{black!45}\raisebox{0.05em}{\scriptsize$\blacktriangleright$}}\,}
+\newcommand{\Lone}{L\textsubscript{1}}
+\newcommand{\Ltwo}{L\textsubscript{2}}
+\newcommand{\Lthree}{L\textsubscript{3}}
+\newcommand{\Yone}{Y\textsubscript{1}}
+\newcommand{\Ytwo}{Y\textsubscript{2}}
+\newcommand{\Ythree}{Y\textsubscript{3}}
+\newcommand{\Yfour}{Y\textsubscript{4}}
+\newcommand{\EE}{\scalebox{0.78}{E}}
+\newcommand{\LRESID}{{\scriptsize L}RESID}
+\newcommand{\Eminus}[1]{\EE\textminus#1}
+\newcommand{\sx}{$S_x$}
+\newcommand{\sigx}{$\sigma_x$}
+\newcommand{\xbar}{$\bar{x}$}
+
+\newlength{\shotwidth}
+\setlength{\shotwidth}{0.31\linewidth}
+\newcommand{\scr}[2][\shotwidth]{%
+  \IfFileExists{figures/#2.png}{%
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.9pt}%
+     \fcolorbox{keydark}{white}{\includegraphics[width=\dimexpr#1-1.8pt\relax]{figures/#2.png}}}}{%
+    \fbox{\parbox[b][0.72\dimexpr#1\relax][c]{\dimexpr#1-2\fboxsep-2\fboxrule\relax}{\centering\sffamily\footnotesize
+      missing screen\\\texttt{figures/#2.png}}}}}
+\newcommand{\shot}[2]{%
+  \begin{minipage}[t]{\shotwidth}\centering
+    \scr[\linewidth]{#1}\par\vspace{2.5pt}
+    {\sffamily\fontsize{7.6}{9.2}\selectfont\color{black!72}#2\par}
+  \end{minipage}}
+\newcommand{\shotsep}{\hspace{0.018\linewidth}}
+\newenvironment{screens}[2][0.31\linewidth]{%
+  \par\addvspace{0.6em}\Needspace{0.3\textheight}%
+  \setlength{\shotwidth}{#1}\def\screenscaption{#2}%
+  \begin{minipage}{\linewidth}\centering}{%
+  \par\ifx\screenscaption\empty\else\captionof{figure}{\screenscaption}\fi
+  \end{minipage}\par\addvspace{0.5em}}
+
+\tcbset{fieldbase/.style={enhanced,breakable,boxrule=0pt,frame hidden,arc=1.5pt,
+  left=9pt,right=8pt,top=5.5pt,bottom=5.5pt,before skip=0.75em,after skip=0.75em,
+  fonttitle=\sffamily\bfseries\small,parbox=false}}
+
+\newtcolorbox[auto counter,number within=section,list inside=wfl]{workflow}[2][]{enhanced,breakable,
+  colback=white,colframe=accent,boxrule=0.6pt,arc=2pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=0.9em,after skip=0.9em,
+  coltitle=white,colbacktitle=accent,fonttitle=\sffamily\bfseries\small,
+  title={Workflow \thetcbcounter\hspace{0.9em}#2},parbox=false,
+  before upper={\widowpenalty=10000\clubpenalty=10000},
+  list entry={\thetcbcounter\hspace{0.8em}#2},#1}
+
+\newtcolorbox{trap}[1][Trap]{fieldbase,colback=trapsoft,borderline west={2.6pt}{0pt}{trapred},
+  title={#1},coltitle=trapred,colbacktitle=trapsoft,attach title to upper={\quad},
+  fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{tip}[1][Tip]{fieldbase,colback=tipsoft,borderline west={2.6pt}{0pt}{tipgreen},
+  title={#1},coltitle=tipgreen,colbacktitle=tipsoft,attach title to upper={\quad},
+  fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{writeit}[1][Write this down]{fieldbase,colback=writesoft,borderline west={2.6pt}{0pt}{writepurple},
+  title={#1},coltitle=writepurple,colbacktitle=writesoft,attach title to upper={\quad},
+  fonttitle=\sffamily\bfseries\small}
+\newtcolorbox{course}[1][Course note]{fieldbase,colback=notesoft,borderline west={2.6pt}{0pt}{noteamber},
+  title={#1},coltitle=noteamber,colbacktitle=notesoft,attach title to upper={\quad},
+  fonttitle=\sffamily\bfseries\small}
+
+\newcommand{\twoboxes}[8]{% {soft1}{strong1}{title1}{text1}{soft2}{strong2}{title2}{text2}
+  \begin{tcbraster}[raster columns=2,raster equal height,raster column skip=9pt,
+                    raster before skip=0.75em,raster after skip=0.75em]
+    \begin{tcolorbox}[fieldbase,unbreakable,colback=#1,borderline west={2.6pt}{0pt}{#2}]
+      {\sffamily\bfseries\small\color{#2}#3}\par\vspace{1.5pt}#4
+    \end{tcolorbox}
+    \begin{tcolorbox}[fieldbase,unbreakable,colback=#5,borderline west={2.6pt}{0pt}{#6}]
+      {\sffamily\bfseries\small\color{#6}#7}\par\vspace{1.5pt}#8
+    \end{tcolorbox}
+  \end{tcbraster}}
+\newcommand{\dothis}[2]{\twoboxes{tipsoft}{tipgreen}{Do this}{#1}{trapsoft}{trapred}{Not that}{#2}}
+\newcommand{\fastsafe}[2]{\twoboxes{accentsoft}{accent}{Fastest}{#1}{writesoft}{writepurple}{Safer, and you learn more}{#2}}
+
+\newcommand{\see}[1]{{\sffamily\small\color{black!62}You should see:\ }#1}
+
+\lstdefinestyle{tibasic}{
+  basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  numbers=left,numberstyle=\sffamily\tiny\color{black!45},numbersep=7pt,xleftmargin=1.4em,
+  breaklines=true,breakatwhitespace=false,
+  literate={->}{{$\rightarrow$}}1 {!=}{{$\neq$}}1 {<=}{{$\leq$}}1 {>=}{{$\geq$}}1
+           {sqrt(}{{$\surd$(}}2 {^2}{{\textsuperscript{2}}}1
+           {LRESID}{{{\scriptsize L}RESID}}6
+           {L1}{{L\textsubscript{1}}}2 {L2}{{L\textsubscript{2}}}2 {L3}{{L\textsubscript{3}}}2
+           {Y1}{{Y\textsubscript{1}}}2 {Q1}{{Q\textsubscript{1}}}2 {Q3}{{Q\textsubscript{3}}}2
+           {[box]}{{$\square$}}1}
+\lstdefinestyle{tipython}{language=Python,
+  basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,showstringspaces=false,
+  numbers=left,numberstyle=\sffamily\tiny\color{black!45},numbersep=7pt,xleftmargin=1.4em,
+  keywordstyle=\color{accent}\bfseries,commentstyle=\color{black!55}\itshape,stringstyle=\color{tipgreen},
+  breaklines=true}
+\newtcblisting{tibasic}[2][]{enhanced,breakable,listing only,listing options={style=tibasic},
+  colback=screengrey,colframe=keydark,boxrule=0.6pt,arc=2pt,left=4pt,right=6pt,top=3pt,bottom=3pt,
+  coltitle=white,colbacktitle=keydark,fonttitle=\ttfamily\bfseries\small,title={PROGRAM:#2},
+  before skip=0.8em,after skip=0.8em,#1}
+\newtcblisting{tipython}[2][]{enhanced,breakable,listing only,listing options={style=tipython},
+  colback=screengrey,colframe=keydark,boxrule=0.6pt,arc=2pt,left=4pt,right=6pt,top=3pt,bottom=3pt,
+  coltitle=white,colbacktitle=keydark,fonttitle=\ttfamily\bfseries\small,title={#2},
+  before skip=0.8em,after skip=0.8em,#1}
+
+\newtcbinputlisting{\prgfile}[2][]{enhanced,breakable,listing only,listing file={sections/listings/#2.txt},
+  listing options={style=tibasic},
+  colback=screengrey,colframe=keydark,boxrule=0.6pt,arc=2pt,left=4pt,right=6pt,top=3pt,bottom=3pt,
+  coltitle=white,colbacktitle=keydark,fonttitle=\ttfamily\bfseries\small,title={PROGRAM:#2},
+  before skip=0.8em,after skip=0.8em,#1}
+\newtcbinputlisting{\pyfile}[2][]{enhanced,breakable,listing only,listing file={python/#2},
+  listing options={style=tipython},
+  colback=screengrey,colframe=keydark,boxrule=0.6pt,arc=2pt,left=4pt,right=6pt,top=3pt,bottom=3pt,
+  coltitle=white,colbacktitle=keydark,fonttitle=\ttfamily\bfseries\small,title={#2},
+  before skip=0.8em,after skip=0.8em,#1}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}[1]{>{\raggedright\arraybackslash}p{\dimexpr\linewidth-(#1)\relax}}
+\newcommand{\tablefont}{\sffamily\small}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\thd}[1]{\textbf{#1}}
+\newenvironment{ftable}[1]{\par\addvspace{0.7em}\def\ftablecaption{#1}%
+  \begin{minipage}{\linewidth}\tablefont}{%
+  \par\ifx\ftablecaption\empty\else\captionof{table}{\ftablecaption}\fi\end{minipage}\par\addvspace{0.6em}}
+\newcommand{\srcnote}[1]{{\sffamily\footnotesize\color{black!60}#1\par}}

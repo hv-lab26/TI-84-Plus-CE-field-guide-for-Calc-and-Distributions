@@ -1,0 +1,148 @@
+\newsection{Exam and test survival}\label{sec:exam}
+
+Everything so far assumed time to think. This section is for the day of a test, SAC or examination, when there is none: what you are allowed
+to bring, what to check in the first minute, the short key sequences worth knowing by heart, and what to do when the
+calculator misbehaves.
+
+\subsection{What is allowed where}\label{sec:allowed}
+
+The rules differ so much between authorities that no general advice is safe. Table~\ref{tab:allowed} summarises the
+published rules as they stood in December 2026; the sources are listed at the end of the guide. \textbf{The rule that
+binds you is the one your teacher or exam authority gives you, in writing, for your sitting.} Check it every year.
+
+{\tablefont
+\begin{longtable}{@{}L{3.1cm}L{4.0cm}Z{3.1cm+4.0cm+4\tabcolsep}@{}}
+\toprule
+\thd{Assessment} & \thd{TI-84 Plus CE} & \thd{Memory and programs}\\
+\midrule
+\endhead
+Monash University Foundation Year (MUFY) Mathematics & Prescribed: a TI-84 Plus or another model in the TI-83 to TI-86 range. [S1] &
+The unit guide does not say whether memory is cleared for tests and examinations. Ask your teacher before you rely on stored programs.\\
+VCE Mathematics (Victoria) & \textbf{Not approved.} Only the CAS calculators on the VCAA's list may be used, with a scientific calculator alongside. [S2] &
+Not applicable. From 2027 the VCAA also restricts custom functions on the approved CAS calculators. A TI-84 Plus CE is fine for study but cannot go into a VCE examination.\\
+SACE Mathematics (South Australia) & Approved, with the TI-84 Plus CE Python and others in the family. [S3] &
+For mathematics subjects, memory does not have to be cleared. CAS is not permitted. Two approved graphics calculators may be brought.\\
+QCE external assessment (Queensland) & Approved. [S4] &
+RAM and archived variables must be reset before the assessment (\snd{MEM} \mi{7:Reset\dots}, then \mi{1:All RAM\dots} and \tab{ARCHIVE} \mi{1:Vars\dots}) and again afterwards. No program survives.\\
+AP Calculus and AP Statistics & Approved, and on the list of models with the capabilities expected for Calculus. [S5] &
+Memory does not have to be cleared. Up to two approved calculators. In Calculus a calculator is required for part of each section and banned in the rest.\\
+IB Diploma Mathematics & Permitted (all TI-84 models). [S6] &
+The IB's guidance for 2026 has the school reset RAM and archived variables and remove apps that are not on its permitted list. Test mode is \emph{not} used, because it blocks permitted apps. Stored notes or programs that give an advantage are not allowed.\\
+\bottomrule
+\caption{Published rules, December 2026. Short forms such as [S2] refer to the list of sources.\label{tab:allowed}}
+\end{longtable}}
+
+\begin{course}[If your calculator will be reset]
+Three sections of this guide stop being available: your programs (Section~\ref{sec:programs}), your stored lists, and your
+settings. Nothing else changes. Workflow~\ref{wf:restore} puts the settings back in a minute, and every program in
+Section~\ref{sec:programs} has a manual workflow that you should be able to do without it.
+\end{course}
+
+\subsection{Before the assessment}
+
+\textbf{The night before}
+\begin{itemize}
+\item Charge the calculator with its USB cable until the light beside the port turns from amber to green.
+\item Back up programs and lists to a computer (Workflow~\ref{wf:transfer}). If a reset is coming, assume everything on the calculator will be lost.
+\item Find out which reset or test mode will be used, and by whom.
+\item Do Workflow~\ref{wf:restore} once from a real reset, so that it is not new tomorrow.
+\item Work one question of each kind with the calculator you will use, not a classmate's and not an emulator.
+\end{itemize}
+
+\Needspace{7\baselineskip}
+\textbf{In the first minute at your desk}
+\begin{itemize}
+\item Read the status bar: \scrtext{RADIAN} or \scrtext{DEGREE} as the paper needs, and \scrtext{MP} for MathPrint.
+\item \key{MODE}: \scrtext{STAT DIAGNOSTICS: ON}.
+\item \key{Y=} is empty and \snd{STAT PLOT} shows all plots \scrtext{Off}.
+\item The screen is bright enough: \knd{} \ku{} raises the brightness.
+\end{itemize}
+
+\subsection{Speed sequences}
+
+These are the shortest reliable routes, assuming the data are in \Lone{} and \Ltwo. One-page versions by topic are in Appendix~\ref{app:cheat}.
+
+{\tablefont
+\begin{longtable}{@{}L{3.6cm}L{7.0cm}Z{3.6cm+7.0cm+4\tabcolsep}@{}}
+\toprule
+\thd{Task} & \thd{Keys} & \thd{Glance at}\\
+\midrule
+\endhead
+Summary statistics & \key{STAT} \kr{} \mi{1}, check both fields, \scrtext{Calculate} & \scrtext{n}; \scrtext{Sx} or \scrtext{$\sigma$x}?\\
+Boxplot & \snd{STAT PLOT} \mi{1}, \scrtext{On}, fourth icon, \key{ZOOM} \mi{9}, \key{TRACE} & outliers marked\\
+Regression line & \key{STAT} \kr{} \mi{8}, lists, \scrtext{Store RegEQ:} \alp{F4} \kenter, \scrtext{Calculate} & \scrtext{y=a+bx}; \scrtext{r} present\\
+Residual plot & \snd{STAT PLOT} \mi{2}, \scrtext{Ylist:} \snd{LIST} \scrtext{RESID} \kenter, \scrtext{Plot1} off, \Yone{} off, \key{ZOOM} \mi{9} & pattern or none\\
+Prediction & \alp{F4} \kenter{} \typ{(30)} \kenter & inside the data?\\
+Binomial & \snd{DISTR} \alp{A} (exactly) or \alp{B} (at most) & off by one\\
+Normal probability & \snd{DISTR} \mi{2}; lower, upper, $\mu$, $\sigma$ & $\sigma$, not variance\\
+Inverse normal & \snd{DISTR} \mi{3}; area to the left; \scrtext{Tail} \kenter & \scrtext{LEFT}\\
+Derivative at a point & \key{MATH} \mi{8}; \kxt, expression, \kr, value & round the answer\\
+Definite integral & \key{MATH} \mi{9}; lower, upper, integrand, \kxt & sign; area or integral?\\
+Maximum or minimum & \snd{CALC} \mi{4} or \mi{3}; type both bounds; \kenter & round\\
+Intersection & \snd{CALC} \mi{5}; \kenter{} \kenter; type a guess; \kenter & store \scrtext{X}\\
+Solve an equation & \key{MATH} \ku{} \kenter; both sides; \key{GRAPH}; guess; \key{GRAPH} & the right root?\\
+\bottomrule
+\end{longtable}}
+
+\subsection{What the calculator can and cannot do}
+
+\begin{ftable}{Know which side of the line a question is on.\label{tab:cancannot}}
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}
+\toprule
+\thd{It can} & \thd{It cannot}\\
+\midrule
+Give the value of a derivative at a point, to six or seven figures & Find $f'(x)$ as a formula\\
+Give the value of a definite integral & Find an antiderivative, or tell you that an integral is improper\\
+Find zeros, intersections, maxima and minima numerically & Give exact answers such as $\sqrt[3]{4}$, $\tfrac{\pi}{6}$ or $2\ln 3$\\
+Fit any regression model you ask for & Tell you which model is appropriate\\
+Report $r$, $r^2$ and the residuals & Interpret them, or notice that the data are curved\\
+Compute binomial and normal probabilities & Decide whether a binomial or normal model applies\\
+Draw a graph in the window you give it & Choose a good window, or put a scale on your sketch\\
+Add up a hundred terms of a series & Prove that the series converges\\
+Repeat exactly what you typed & Notice that you are in \scrtext{DEGREE} mode, used \scrtext{Sx} for a population, or left \scrtext{FreqList} filled in\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+Questions that say \emph{show that}, \emph{hence}, \emph{exact value}, \emph{prove} or \emph{using calculus} are on the right-hand side.
+The calculator's job there is to check the answer you reach by hand.
+
+\subsection{Showing working when the calculator did the arithmetic}
+
+\begin{enumerate}
+\item \textbf{Write mathematics, not key presses.} $P(X\le6)=0.6080$ is working. \scrtext{binomcdf(20,.3,6)} is calculator
+      syntax, and you should not expect credit for it.
+\item \textbf{Define what you are using.} Name the random variable and its distribution, or the function and the interval.
+\item \textbf{Show the set-up line:} the integral with its limits, the equation being solved, the formula with the numbers in it.
+\item \textbf{Then the result,} rounded as the question asks. Keep full precision in the calculator (\snd{ANS}, \ksto) and round once, at the end.
+\item \textbf{Sketch what the screen showed,} with axes labelled, a scale, and the key points marked with their coordinates.
+\item \textbf{Answer the question that was asked,} in words, with units and in context.
+\end{enumerate}
+
+Appendix~\ref{app:byhand} sets out, task by task, what the calculator supplies and what you must add.
+
+\subsection{When the calculator misbehaves}
+
+\begin{ftable}{First aid. The hardware steps follow Texas Instruments' support notes. [S7]\label{tab:firstaid}}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}Y@{}}
+\toprule
+\thd{Symptom} & \thd{Fix}\\
+\midrule
+Screen is dark or too dim to read & Press \key{ON}. Then \knd{} \ku{} several times to raise the brightness. The CE has brightness, not contrast.\\
+A calculation or graph will not finish & \key{ON} interrupts it. Choose \mi{1:Quit}.\\
+Stuck in a menu, wizard or editor & \snd{QUIT}.\\
+Keys do nothing; the screen is frozen & Press the reset button on the back with a paper clip for about two seconds. RAM is cleared, so do Workflow~\ref{wf:restore} afterwards.\\
+Will not turn on & Charge for at least ten minutes, then press the reset button. If that fails, TI's last resort is to hold \knd{} and \key{DEL}, press reset, and reinstall the operating system from a computer.\\
+Battery symbol nearly empty & Charge at the first opportunity. Lower the brightness (\knd{} \kd) to stretch what is left.\\
+Status bar is blue & The calculator is still in test mode. Leave it with TI Connect CE or by linking to another calculator (Section~\ref{sec:resets}).\\
+\scrtext{ERROR: DIMENSION MISMATCH} on \key{GRAPH} & \snd{STAT PLOT} \mi{4:PlotsOff} \kenter.\\
+No $r$ after a regression & \key{MODE}, \scrtext{STAT DIAGNOSTICS: ON}.\\
+Answers appear as fractions (or decimals) and you want the other & \key{MATH} \mi{2:$\blacktriangleright$Dec} or \mi{1:$\blacktriangleright$Frac} converts the last answer.\\
+Trigonometric answers look wrong & Check \scrtext{RADIAN} or \scrtext{DEGREE} on the status bar.\\
+A list column has vanished & \key{STAT} \mi{5:SetUpEditor} \kenter.\\
+Everything was wiped & Workflow~\ref{wf:restore}, then ungroup or re-send your programs if they are allowed.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+The full list of error messages, with the screens, is in Appendix~\ref{app:trouble}.

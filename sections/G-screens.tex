@@ -1,0 +1,59 @@
+\newsection{The screen images}\label{app:screens}
+
+Every calculator screen in this guide is a file in the \texttt{figures} folder of the project. They were captured from
+the TI-84 Plus CE emulator at \texttt{ti84calc.com} [S12] at the calculator's own resolution of $320\times240$ pixels, then enlarged
+three times without smoothing so that the pixels stay sharp in print.
+
+\subsection*{Replacing a screen with your own}
+
+You may prefer screens from your own calculator: a newer operating system, a different colour for a graph, or your own data.
+\begin{steps}
+\item Reproduce the screen on your calculator, using the workflow named in the index below.
+\item Capture it with the screen capture tool of TI Connect CE and save it as a PNG.
+\item Give it the same file name as the image it replaces, put it in \texttt{figures}, and compile again. The page layout does not change,
+      because every screen is scaled to the width of its slot. Any image with a width to height ratio of $4:3$ fits.
+\end{steps}
+
+A graph exported from Desmos or another plotting tool can be dropped in the same way, cropped to $4:3$. If a file is
+missing, the document still compiles and prints a labelled placeholder box in its place, so you can see which
+screens remain to be supplied.
+
+\subsection*{More menus and screens}
+
+These were captured during the same sessions and are not shown in the main text.
+
+\begin{screens}[0.232\linewidth]{}
+\shot{stat-calc-menu}{\key{STAT} \tab{CALC}.}\shotsep
+\shot{statplot-menu}{\snd{STAT PLOT}.}\shotsep
+\shot{list-names2}{\snd{LIST} \tab{NAMES} with a named list and \scrtext{RESID}.}\shotsep
+\shot{vars-menu}{\key{VARS}.}
+\end{screens}
+\begin{screens}[0.232\linewidth]{}
+\shot{math-menu}{\key{MATH}, first screen.}\shotsep
+\shot{yvar-menu}{\alp{F4}: the function names.}\shotsep
+\shot{plot-hist-setup}{Plot1 as a histogram.}\shotsep
+\shot{box-window}{The window ZoomStat chose for the boxplot.}
+\end{screens}
+\begin{screens}[0.232\linewidth]{}
+\shot{seq-wizard}{The \scrtext{seq(} wizard.}\shotsep
+\shot{shadenorm-wizard}{The \scrtext{ShadeNorm(} wizard.}\shotsep
+\shot{expreg-wizard}{The \scrtext{ExpReg} wizard.}\shotsep
+\shot{quadreg-out}{\scrtext{QuadReg} on data set C.}
+\end{screens}
+\begin{screens}[0.232\linewidth]{}
+\shot{solver-vars}{The Numeric Solver before solving.}\shotsep
+\shot{calc-dydx}{\snd{CALC} \mi{6:dy/dx} at $x=2$.}\shotsep
+\shot{fnint-sqrt}{$\int_0^1\sqrt{x}\,dx$ with \scrtext{fnInt(}.}\shotsep
+\shot{prg-scatter}{\scrtext{SCATTER} in the editor.}
+\end{screens}
+\begin{screens}[0.232\linewidth]{}
+\shot{group-prgm-list}{Choosing programs for a group.}\shotsep
+\shot{group-copied}{The group has been created.}
+\end{screens}
+
+\subsection*{Index of screens}
+
+The first column is the file name without \texttt{.png}. The second is the section where the screen first appears, where the
+workflow that produces it is described.
+
+\input{sections/G-index}

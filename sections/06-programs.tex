@@ -1,0 +1,251 @@
+\newsection{Custom programs and Python}\label{sec:programs}
+
+A program is worth having when it replaces a sequence you repeat often and sometimes get wrong: several
+menus, a formula, a comparison. The five TI-BASIC programs here do exactly that for the workflows of Sections~\ref{sec:univariate},
+\ref{sec:bivariate} and~\ref{sec:calculus}. Each was typed on the TI-84 Plus CE emulator and run on the guide's data, and the
+screens beside each listing are from those runs.
+
+Two cautions before you invest the time. Programs are the first thing to disappear in a reset
+(Section~\ref{sec:resets}), and whether you may use them at all depends on your assessment (Section~\ref{sec:allowed}).
+Learn the manual workflow first and treat the program as a faster second method.
+
+\subsection{Typing a program}
+
+\begin{workflow}[label=wf:newprgm]{Create, edit and run a program}
+\begin{steps}
+\item \key{PRGM} \kl{} \tab{NEW} \mi{1:Create New}. At \scrtext{Name=} the keypad is in alpha mode: type up to eight characters, starting with a letter, and press \kenter.
+\item Type one command per line and end each line with \kenter. The colon at the start of each line is supplied for you.
+\item Commands are \emph{pasted from menus}, never spelled out letter by letter. \scrtext{Disp} typed as four letters is four variables multiplied together. Table~\ref{tab:tokens} says where each command is.
+\item \snd{QUIT} leaves the editor. There is nothing to save; the program is stored as you type.
+\item To run it: \key{PRGM}, choose the name under \tab{EXEC}, \kenter{} to paste it, \kenter{} to start. \key{ON} stops a running program.
+\item To change it: \key{PRGM} \kr{} \tab{EDIT}. \snd{INS} then \kenter{} opens a new line above the cursor, \key{CLEAR} empties a line, and \key{DEL} on an empty line removes it.
+\end{steps}
+\end{workflow}
+
+If a program stops with an error, choose \mi{2:Goto}. The editor opens with the cursor on the line that failed.
+
+{\tablefont
+\begin{longtable}{@{}L{5.0cm}L{11.3cm}@{}}
+\toprule
+\thd{You need} & \thd{Where it is, from inside the program editor}\\
+\midrule
+\endhead
+\scrtext{If Then Else For( End} & \key{PRGM} \tab{CTL}: items 1, 2, 3, 4 and 7\\
+\scrtext{Prompt Disp ClrHome} & \key{PRGM} \kr{} \tab{I/O}: items 2, 3 and 8\\
+\scrtext{$\rightarrow$} & \ksto\\
+\scrtext{= < >} and \scrtext{or} & \snd{TEST}; \scrtext{or} is on its \tab{LOGIC} tab\\
+\scrtext{1-Var Stats}, \scrtext{LinReg(a+bx)} & \key{STAT} \kr{} \tab{CALC}, items 1 and 8. Inside a program they are pasted directly, without the wizard. Type the lists after them.\\
+\scrtext{L\textsubscript{1} L\textsubscript{2}} & \snd{L1}, \snd{L2}\\
+\scrtext{\LRESID} & \snd{LIST} \tab{NAMES}. \scrtext{RESID} is listed only after a regression has been run at least once.\\
+\scrtext{minX Q\textsubscript{1} Med Q\textsubscript{3} maxX} & \key{VARS} \mi{5:Statistics\dots}, tabs \tab{XY} and \tab{PTS}\\
+\scrtext{Y\textsubscript{1}} & \alp{F4} \kenter, or \key{VARS} \kr{} \tab{Y-VARS} \mi{1:Function\dots}\\
+\scrtext{dim(} and \scrtext{seq(} & \snd{LIST} \kr{} \tab{OPS}, items 3 and 5. \scrtext{seq(} opens its wizard even here; fill it in and choose \scrtext{Paste}.\\
+\scrtext{sum(} and \scrtext{max(} & \snd{LIST} \kl{} \tab{MATH}, items 5 and 2\\
+\scrtext{abs(} and \scrtext{fPart(} & \key{MATH} \kr{} \tab{NUM}, items 1 and 4\\
+\scrtext{$\surd$(} and \scrtext{\textsuperscript{2}} & \snd{$\surd$} and \key{x\textsuperscript{2}}\\
+\scrtext{Plot1(}, \scrtext{Scatter}, the mark & \snd{STAT PLOT}. Inside the editor it has three tabs: \tab{PLOTS}, \tab{TYPE} and \tab{MARK}.\\
+\scrtext{PlotsOff} & \snd{STAT PLOT} \tab{PLOTS}, item 4\\
+\scrtext{FnOff FnOn} & \key{VARS} \kr{} \tab{Y-VARS} \mi{4:On/Off\dots}\\
+\scrtext{ZoomStat} & \key{ZOOM} \mi{9:ZoomStat}\\
+Quotation mark, space, letters & \alp{"} (the \key{+} key), \alp{\textvisiblespace} (the \key{0} key). \knd{} \kal{} locks alpha mode for typing words.\\
+\bottomrule
+\caption{Where to find every command used in this section.\label{tab:tokens}}
+\end{longtable}}
+
+In the listings below, each numbered line is one line of the program. The files in the \texttt{programs} folder of the
+project are the same programs as \texttt{.8xp} files for TI Connect CE (Section~\ref{sec:transfer}).
+
+\Needspace{14\baselineskip}
+\subsection{FIVENUM: five-number summary, fences and outliers}
+
+\textbf{Needs:} data in \Lone. \textbf{Changes:} the variables \scrtext{I}, \scrtext{L}, \scrtext{U}, \scrtext{C} and \scrtext{K}.
+
+\prgfile{FIVENUM}
+
+Lines 1 to 5 run \scrtext{1-Var Stats} and compute the IQR and both fences from the stored quartiles. Lines 6 to 9 show them.
+The loop in lines 11 to 17 looks at every value in \Lone, prints each one that lies outside the fences and counts them.
+
+\begin{screens}[0.232\linewidth]{\scrtext{FIVENUM} in the editor and its output for data set A.\label{fig:fivenum}}
+\shot{prg-fivenum-1}{Lines 1 to 5.}\shotsep
+\shot{prg-fivenum-2}{Lines 6 to 11. Long lines wrap.}\shotsep
+\shot{prg-fivenum-3}{Lines 10 to 18.}\shotsep
+\shot{prg-fivenum-run}{The result.}
+\end{screens}
+
+Read the output as: minimum, $Q_1$, median, $Q_3$, maximum; then IQR, lower fence, upper fence; then each outlier, and how many there were.
+It agrees with Workflow~\ref{wf:fences}: fences at $3.5$ and $47.5$, and one outlier, 58.
+
+\Needspace{14\baselineskip}
+\subsection{RESID: residual standard deviation and a pattern check}
+
+\textbf{Needs:} $x$ in \Lone, $y$ in \Ltwo. \textbf{Changes:} \Yone{} (it receives the regression line), and \scrtext{N}, \scrtext{S}, \scrtext{C}, \scrtext{K}.
+
+\prgfile{RESID}
+
+Line 3 is $s=\sqrt{\sum e^2/(n-2)}$. The loop counts how often consecutive residuals have opposite signs, which is a quick
+numerical stand-in for looking at the residual plot: residuals that scatter at random change sign about half the time,
+and residuals that follow a curve change sign only once or twice.
+
+\begin{screens}{\scrtext{RESID} in the editor and its output for data set B.\label{fig:residprg}}
+\shot{prg-resid-1}{Lines 1 to 7.}\shotsep
+\shot{prg-resid-2}{Lines 6 to 11.}\shotsep
+\shot{prg-resid-run}{$s$, the largest residual and the sign changes.}
+\end{screens}
+
+For data set B there are 6 sign changes among 12 residuals, which is consistent with random scatter. For the straight line fitted to
+data set C there are only 2 among 8, the signature of a curve. The count is a prompt to look at the plot, not a replacement for it.
+
+\Needspace{14\baselineskip}
+\subsection{NUMINT: trapezoidal rule and Simpson's rule}
+
+\textbf{Needs:} the integrand in \Yone. \textbf{Asks for:} the limits $A$ and $B$ and the number of strips $N$.
+
+\prgfile{NUMINT}
+
+\scrtext{S} is the sum of the interior ordinates and \scrtext{D} the sum of the odd-numbered ones, so the Simpson line is the usual
+$\frac h3\,[\,\text{ends}+4\times\text{odd}+2\times\text{even}\,]$. Simpson's rule needs an even number of strips, so line 7 skips it when $N$ is odd.
+Use $N\ge2$.
+
+\begin{screens}[0.232\linewidth]{\scrtext{NUMINT} in the editor and two runs.\label{fig:numint}}
+\shot{prg-numint-1}{Lines 1 to 8.}\shotsep
+\shot{prg-numint-2}{Lines 6 to 12.}\shotsep
+\shot{prg-numint-cubic}{$\int_0^3 f$, $N=6$.}\shotsep
+\shot{prg-numint-run}{$\int_0^1e^{-x^2}dx$, $N=10$.}
+\end{screens}
+
+\begin{ftable}{Checking \scrtext{NUMINT} against \scrtext{fnInt(}.\label{tab:numint}}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{1.6cm}L{2.7cm}L{2.7cm}Y@{}}
+\toprule
+\thd{Integral} & \thd{$N$} & \thd{Trapezoid} & \thd{Simpson} & \thd{\scrtext{fnInt(}}\\
+\midrule
+$\int_0^3(x^3-6x^2+9x+1)\,dx$ & 6 & 9.5625 & 9.75 & 9.75\\
+$\int_0^1e^{-x^2}dx$ & 10 & 0.7462107961 & 0.7468249483 & 0.7468241328\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{writeit}
+A question on the trapezoidal rule wants the table of ordinates and the formula with numbers in it. The program
+tells you what the final line should be. For the first row above, with $h=0.5$:
+$\tfrac{0.5}{2}\,[\,1+2(4.125+5+4.375+3+1.625)+1\,]=9.5625$.
+\end{writeit}
+
+\Needspace{14\baselineskip}
+\subsection{RESPLOT and SCATTER: two plot macros}
+
+\textbf{Need:} $x$ in \Lone, $y$ in \Ltwo. \scrtext{RESPLOT} overwrites \Yone{} and uses \scrtext{Plot2}; \scrtext{SCATTER} uses \scrtext{Plot1}.
+
+\prgfile{RESPLOT}
+
+\prgfile{SCATTER}
+
+\scrtext{RESPLOT} is Workflow~\ref{wf:linreg} followed by Workflow~\ref{wf:residplot} in one step: it fits the line, hides
+functions and other plots, and draws the residuals against $x$. \scrtext{SCATTER} switches back to the data with the line
+through them. Note the trailing spaces that the calculator puts after \scrtext{FnOff} and \scrtext{PlotsOff}; they are part of those commands.
+
+\begin{screens}{The two macros at work on data set B.\label{fig:macros}}
+\shot{prg-resplot}{\scrtext{RESPLOT} in the editor.}\shotsep
+\shot{prg-resplot-run}{Its output: the residual plot.}\shotsep
+\shot{prg-scatter-run}{\scrtext{SCATTER}. \scrtext{Yscl} is still 1, so the $y$-axis is a bar of ticks.}
+\end{screens}
+
+After either macro, \key{TRACE} reads the points, and \key{WINDOW} lets you tidy \scrtext{Xscl} and \scrtext{Yscl}, which ZoomStat does not set.
+
+\begin{trap}
+\scrtext{RESID} and \scrtext{RESPLOT} replace whatever was in \Yone{} with the regression line, and \scrtext{NUMINT} integrates whatever
+is in \Yone. Run \scrtext{RESID} and then \scrtext{NUMINT} without thinking, and you integrate the regression line. Check \key{Y=} before
+running a program that reads it.
+\end{trap}
+
+\subsection{Python}\label{sec:python}
+
+Python is available only on the TI-84 Plus CE Python and the CE-T Python Edition, which have a Python app. A plain
+TI-84 Plus CE cannot run it. TI's version is a small Python made for microcontrollers, with a few extra
+modules: \texttt{ti\_system} exchanges lists with the calculator and \texttt{ti\_plotlib} draws plots.
+
+\begin{trap}[Not tested on a handheld]
+The emulator used for this guide has no Python app. The four scripts below were therefore run on a computer, with small
+stand-in modules written to mimic \texttt{ti\_system} and \texttt{ti\_plotlib}, and their output was checked against the TI-BASIC
+programs above. They use only features that TI documents for the calculator [S10], but they have not been run on one. Expect
+to make small corrections.
+\end{trap}
+
+\begin{ftable}{TI-BASIC or Python?}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}Y Y@{}}
+\toprule
+ & \thd{TI-BASIC} & \thd{Python}\\
+\midrule
+Runs on & every TI-84 Plus CE & Python models only\\
+Statistics commands & calls \scrtext{1-Var Stats}, regressions, plots and \scrtext{fnInt(} directly & none of them; you write the arithmetic yourself\\
+Calculator lists & read and written directly & through \texttt{recall\_list} and \texttt{store\_list}, at most 100 values\\
+Writing it & on the calculator, from menus & on a computer in any editor, then sent across\\
+Loops and logic & slow & much faster, and easier to read\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsubsection{Residual diagnostics from \texorpdfstring{L\textsubscript{1}}{L1} and \texorpdfstring{L\textsubscript{2}}{L2}}
+
+\pyfile{RESIDPY.py}
+
+For data set B this prints $a=-14.8978$, $b=4.3271$, $r=0.9741$, $s=6.4114$, a largest residual of $11.067$ and
+6 sign changes, the same values as \scrtext{RESID}, and it leaves the residuals in \Lthree. The companion script plots them:
+
+\pyfile{RESPLTPY.py}
+
+\subsubsection{Numerical integration}
+
+\pyfile{NUMINTPY.py}
+
+Edit the body of \texttt{f} for a different integrand. With $a=0$, $b=1$, $n=10$ it gives $0.7462107961$ and $0.7468249483$,
+matching \scrtext{NUMINT}.
+
+\subsubsection{A binomial simulation}
+
+\pyfile{BINSIM.py}
+
+The first loop estimates $P(X\ge k)$ by repeating the experiment; the second computes the exact value from the binomial
+formula, building each term from the one before. For $n=20$, $p=0.3$, $k=7$ the exact value is $0.392$, and 2000 simulated runs
+came within $0.01$ of it. Start with 200 runs on the calculator and increase from there.
+
+\subsection{Transferring, organising and backing up}\label{sec:transfer}
+
+TI Connect CE is Texas Instruments' free program for Windows and macOS. It does three jobs that matter here:
+it sends and receives files, it captures the calculator's screen, and it has a program editor with a keyboard.
+
+\begin{workflow}[label=wf:transfer]{Send programs to the calculator and back them up}
+\begin{steps}
+\item Install TI Connect CE from \url{https://education.ti.com} and connect the calculator with its USB cable. Turn the calculator on.
+\item Open the Calculator Explorer view. The calculator's variables are listed by type.
+\item \textbf{To send:} drag the \texttt{.8xp} or \texttt{.py} files onto the list, and confirm. A \texttt{.py} file is converted to the calculator's Python format on the way.
+\item \textbf{To back up:} select the programs and lists you care about and drag them to a folder on the computer. Do this before every assessment that involves a reset.
+\item On the calculator, archive what you sent (Workflow~\ref{wf:archive}) or add it to your group (Workflow~\ref{wf:group}).
+\end{steps}
+\end{workflow}
+
+A few habits keep the collection usable.
+\begin{itemize}
+\item \textbf{Names.} The \tab{EXEC} list is alphabetical, and you start a program by its position. Short, plain names that sort
+      sensibly are better than clever ones.
+\item \textbf{One job each.} A program that does one thing is easy to check against the manual method. A menu-driven
+      ``everything'' program is where mistakes hide.
+\item \textbf{Test after every edit,} on data whose answers you know. The examples in this guide are suitable.
+\item \textbf{Know what each program overwrites.} The ``Changes'' line above each listing says. Variables are shared
+      with the home screen, so a value you stored in \scrtext{A} can be replaced by a program that uses \scrtext{A}.
+\item \textbf{No link cable?} Two calculators can exchange programs directly with a USB cable and \snd{LINK}.
+\end{itemize}
+
+\subsection{Exams and class tests}
+
+The rules are set by whoever runs the assessment, and they differ widely (Table~\ref{tab:allowed}). In broad terms:
+
+\begin{itemize}
+\item Where the calculator's memory does not have to be cleared, programs that you wrote are normally acceptable.
+\item Where memory is cleared or the calculator is put into test mode, no program survives or is usable, so the
+      manual workflows in this guide are what you need to have practised.
+\item In class tests the teacher decides. Ask before the test, not during it.
+\end{itemize}
+
+Whatever the rule, a program that repeats what the built-in menus already do is a different thing from notes
+or worked solutions stored as a program. The second is cheating wherever stored information is restricted, and it is
+also the kind of preparation that fails the moment a question is worded differently.

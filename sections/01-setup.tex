@@ -1,0 +1,258 @@
+\newsection{Calculator setup and daily hygiene}\label{sec:setup}
+
+Do this section once, then repeat Workflow~\ref{wf:restore} after every reset. Ten minutes here removes
+most of the mistakes that cost marks later: a wrong angle unit, a missing correlation coefficient, a graph that
+shows nothing, a list that will not plot.
+
+\subsection{The two settings screens}
+
+\begin{workflow}[label=wf:mode]{Set MODE once}
+\begin{steps}
+\item Press \key{MODE}. Move to a row with \kd{} or \ku, move along the row with \kr, and press \kenter{} to select
+      the setting under the cursor. A selected setting is shown in reverse video.
+\item Set the rows as in Table~\ref{tab:mode}. The one that matters most is \scrtext{STAT DIAGNOSTICS: ON}.
+      Arrow down until the cursor is on that row; do not count key presses, because the cursor does not always start on the first row.
+\item Leave with \snd{QUIT}.
+\end{steps}
+\see{the status bar reads \scrtext{NORMAL FLOAT AUTO REAL RADIAN MP}. Read it before every calculation.
+It is the fastest check that the calculator is in the state you think it is.}
+\end{workflow}
+
+\begin{screens}{The two screens that decide how everything else behaves.\label{fig:setup}}
+\shot{mode}{\key{MODE}, with the cursor on Stat Diagnostics. The grey line under the status bar explains the setting under the cursor.}\shotsep
+\shot{format}{\snd{FORMAT} (the \key{ZOOM} key), left at its defaults.}\shotsep
+\shot{catalog-help}{Catalog Help: press \key{+} on any menu item to see its arguments.}
+\end{screens}
+
+{\tablefont
+\begin{longtable}{@{}L{3.5cm}L{2.3cm}Z{3.5cm+2.3cm+4\tabcolsep}@{}}
+\toprule
+\thd{MODE row} & \thd{Choose} & \thd{Why}\\
+\midrule
+\endhead
+\scrtext{MATHPRINT CLASSIC} & \scrtext{MATHPRINT} & Fractions, integrals and derivatives look the way you write them. Switch to \scrtext{CLASSIC} only when you need an optional argument that the templates leave out (Workflow~\ref{wf:nderivclassic}).\\
+\scrtext{NORMAL SCI ENG} & \scrtext{NORMAL} & Use \scrtext{SCI} for a question that asks for standard form. Very small and very large answers switch to \scrtext{\EE} notation by themselves, for example \scrtext{7.97922663\Eminus{4}}.\\
+\scrtext{FLOAT 0123456789} & \scrtext{FLOAT} & Keep every digit and round on paper, at the end. A fixed number of decimals hides digits you need for the next step.\\
+\scrtext{RADIAN DEGREE} & \scrtext{RADIAN} & Calculus with trigonometric functions is only correct in radians. Change to \scrtext{DEGREE} for a triangle question and change back.\\
+\scrtext{FUNCTION \dots} & \scrtext{FUNCTION} & Graphs of $y=f(x)$.\\
+\scrtext{THICK \dots\ THIN} & \scrtext{THICK} & The default. \scrtext{THIN} draws finer curves, which helps when two curves nearly coincide.\\
+\scrtext{SEQUENTIAL SIMUL} & \scrtext{SEQUENTIAL} & Graphs are drawn one after another.\\
+\scrtext{REAL a+b$i$ \dots} & \scrtext{REAL} & The square root of a negative number then stops with \scrtext{ERROR: NONREAL ANSWERS}, which is the warning you want.\\
+\scrtext{FULL \dots} & \scrtext{FULL} & One full screen.\\
+\scrtext{ANSWERS: AUTO DEC} & \scrtext{AUTO} & A calculation typed with fractions is answered with a fraction. Convert either way with \key{MATH} \mi{1:$\blacktriangleright$Frac} and \mi{2:$\blacktriangleright$Dec}.\\
+\scrtext{STAT DIAGNOSTICS} & \scrtext{ON} & Regressions then report $r$ and $r^2$. The factory setting is \scrtext{OFF}, and every reset puts it back to \scrtext{OFF}.\\
+\scrtext{STAT WIZARDS} & \scrtext{ON} & Statistics and distribution commands open a labelled form, so you do not have to remember the order of the arguments.\\
+\bottomrule
+\caption{Recommended MODE settings.\label{tab:mode}}
+\end{longtable}}
+
+\begin{workflow}[label=wf:format]{Check the graph FORMAT}
+\begin{steps}
+\item Press \snd{FORMAT} (the \key{ZOOM} key).
+\item Keep \scrtext{RectGC}, \scrtext{CoordOn}, \scrtext{GridOff}, \scrtext{Axes: BLACK}, \scrtext{LabelOff}, \scrtext{ExprOn}
+      and \scrtext{Detect Asymptotes: On}, as in Figure~\ref{fig:setup}.
+\item Choose \scrtext{GridDot} for one graph if you need to read values off it, then go back to \scrtext{GridOff}.
+      \scrtext{GridLine} covers the screen in lines and makes curves harder to see.
+\end{steps}
+\end{workflow}
+
+\begin{tip}
+\scrtext{Detect Asymptotes: On} stops the calculator joining the two branches of a graph across a vertical
+asymptote, at the cost of slower graphing. When you graph a numerical derivative or integral (Section~\ref{sec:calculus})
+of a function that has no asymptote, turn it \scrtext{Off} for that graph.
+\end{tip}
+
+\subsection{Windows that work}
+
+A graph that shows nothing is nearly always a window problem. The ZOOM menu fixes most of them in two keys.
+
+\begin{screens}{The ZOOM menu and the table settings.}
+\shot{zoom-menu}{\key{ZOOM}: the first nine items.}\shotsep
+\shot{zoom-menu2}{\key{ZOOM} \ku: arrowing up from the top of any menu jumps to its last items.}\shotsep
+\shot{tblset}{\snd{TBLSET}: start value and step for \snd{TABLE}.}
+\end{screens}
+
+\begin{workflow}[label=wf:window]{Get a usable window in under ten seconds}
+\begin{steps}
+\item \textbf{Function, no idea of its size:} \key{ZOOM} \mi{6:ZStandard} gives $-10\le x\le 10$, $-10\le y\le 10$.
+\item \textbf{The question gives a domain:} press \key{WINDOW}, type \scrtext{Xmin} and \scrtext{Xmax} from the
+      domain, then \key{ZOOM} \mi{0:ZoomFit}. ZoomFit keeps your $x$-range and chooses \scrtext{Ymin} and \scrtext{Ymax} to fit the curve.
+\item \textbf{Statistics plot:} \key{ZOOM} \mi{9:ZoomStat} fits the window to the data in the plot.
+\item Press \key{WINDOW} and tidy up. Make \scrtext{Ymin} slightly negative so that the $x$-axis is visible, and set
+      \scrtext{Xscl} and \scrtext{Yscl} so that each axis has between five and ten tick marks.
+\end{steps}
+\end{workflow}
+
+\begin{trap}
+ZoomStat fits \scrtext{Xmin}, \scrtext{Xmax}, \scrtext{Ymin} and \scrtext{Ymax} for a scatterplot or a boxplot but
+leaves \scrtext{Xscl} and \scrtext{Yscl} alone. If \scrtext{Yscl} is still 1 and the data run from 50 to 130,
+the $y$-axis turns into a solid bar of tick marks (the right-hand screen of Figure~\ref{fig:macros} shows it).
+Set the scales yourself.
+\end{trap}
+
+\Needspace{7\baselineskip}
+Three more habits are worth having.
+\begin{itemize}
+\item \textbf{Jump while tracing.} After \key{TRACE}, type an $x$-value and press \kenter. The cursor goes
+      exactly there, provided the value lies between \scrtext{Xmin} and \scrtext{Xmax}. Arrowing along the curve only reaches the
+      pixel columns, which are $(\texttt{Xmax}-\texttt{Xmin})/264$ apart (the \scrtext{$\Delta$X} line of the WINDOW screen).
+\item \textbf{Scout with the table.} \snd{TBLSET} sets a start and a step, and \snd{TABLE} lists the values
+      of every selected function. Looking at the numbers first tells you what \scrtext{Ymin} and \scrtext{Ymax} should be.
+\item \textbf{Slow graph?} Raise \scrtext{Xres} on the WINDOW screen from 1 to 3. The curve is then drawn from a third as many points.
+\end{itemize}
+
+\subsection{Memory: what to archive and what to clear}\label{sec:memory}
+
+The calculator has two stores. \textbf{RAM} (about 150\,KB free) holds everything you can edit: lists, functions,
+programs you are working on. \textbf{Archive} (about 3\,MB) is long-term storage that a RAM reset does not touch.
+
+\begin{screens}{Memory management.\label{fig:memory}}
+\shot{mem-menu}{\snd{MEM} (the \key{+} key).}\shotsep
+\shot{mem-mgmt}{\mi{2:Mem Management/Delete\dots} shows free space and lists every variable by type.}\shotsep
+\shot{prgm-exec-archived}{An archived program carries an asterisk and still runs.}
+\end{screens}
+
+\begin{workflow}[label=wf:archive]{Archive a finished program}
+\begin{steps}
+\item \snd{MEM} \mi{5:Archive}. The home screen shows \scrtext{Archive}.
+\item Press \key{PRGM}, choose the program (its name is pasted after \scrtext{Archive}), then press \kenter{} to run the command.
+\item Check: the \key{PRGM} menu now lists the program with an asterisk, for example \scrtext{*FIVENUM}.
+\end{steps}
+An archived program runs exactly as before, but it cannot be edited: choosing it under \tab{EDIT} stops with
+\scrtext{ERROR: ARCHIVED}. Bring it back first with \snd{MEM} \mi{6:UnArchive}, in the same way.
+\end{workflow}
+
+\begin{workflow}[label=wf:group]{Bundle programs and lists in a group, and restore them}
+\begin{steps}
+\item \snd{MEM} \mi{8:Group\dots} \mi{1:Create New}. At \scrtext{Name=} the keypad is already in alpha mode: type a name such as \typ{KIT} and press \kenter.
+\item Choose what to list: \mi{3:Prgm\dots} for programs, \mi{4:List\dots} for lists, or \mi{2:All-\dots} to see every variable with nothing selected.
+\item Press \kenter{} on each item you want. A small square marks it. Only variables in RAM appear, so an archived program has to be unarchived before it can join a group.
+\item Press \kr{} to reach \tab{DONE} and \kenter. The screen confirms \scrtext{Copying Variables to Group: KIT}.
+\item \textbf{To restore:} \snd{MEM} \mi{8:Group\dots} \kr{} \tab{UNGROUP}, choose the group. If a variable with the same
+      name is still in RAM, the \scrtext{DuplicateName} menu appears; \mi{3:Overwrite All} replaces every clash with the grouped copy.
+\end{steps}
+\see{the group listed with an asterisk under \tab{UNGROUP}. It lives in the archive, so a RAM reset does not remove it.}
+\end{workflow}
+
+\begin{screens}[0.232\linewidth]{Creating and restoring a group.}
+\shot{group-select}{Step 2: what to list.}\shotsep
+\shot{group-marked}{Step 3: two programs marked.}\shotsep
+\shot{ungroup-menu}{Step 5: the group in the archive.}\shotsep
+\shot{ungroup-duplicate}{Step 5: a name clash.}
+\end{screens}
+
+\dothis{Archive programs you have finished and tested, and keep a copy of every program and important list on a
+computer with TI Connect CE (Section~\ref{sec:transfer}). The copy on the computer is the only one that survives everything.}
+{Archive \Lone{} to L\textsubscript{6}. Working lists have to be in RAM to be edited, plotted or used in a regression.
+To protect data, copy it to a \emph{named} list: \scrtext{L\textsubscript{1}$\rightarrow$DATA} on the home screen
+creates a list called \scrtext{DATA}, which then appears under \snd{LIST} \tab{NAMES}.}
+
+\begin{ftable}{Clear only what you need.\label{tab:clear}}
+\begin{tabularx}{\linewidth}{@{}L{5.4cm}Y@{}}
+\toprule
+\thd{To clear\dots} & \thd{Press}\\
+\midrule
+one list, in the list editor & \ku{} onto the list \emph{name}, then \key{CLEAR} \kenter. (\key{DEL} on the name removes the whole column from the editor instead.)\\
+some lists, from the home screen & \key{STAT} \mi{4:ClrList}, then for example \snd{L1} \key{,} \snd{L2} \kenter\\
+every list & \snd{MEM} \mi{4:ClrAllLists} \kenter\\
+a column that has gone missing & \key{STAT} \mi{5:SetUpEditor} \kenter{} puts \Lone{} to L\textsubscript{6} back in the editor\\
+all statistics plots & \snd{STAT PLOT} \mi{4:PlotsOff} \kenter\\
+all functions from the graph, without deleting them & \key{VARS} \kr{} \tab{Y-VARS} \mi{4:On/Off\dots} \mi{2:FnOff} \kenter\\
+drawings on the graph (tangents, shading) & \snd{DRAW} \mi{1:ClrDraw}\\
+the home screen history & \snd{MEM} \mi{3:Clear Entries} \kenter\\
+one variable or program for good & \snd{MEM} \mi{2:Mem Management/Delete\dots}, choose the type, arrow to the item, \key{DEL}\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\subsection{Resets and exam mode}\label{sec:resets}
+
+There are several kinds of ``wipe'', and they do very different things. Find out which one your assessment uses
+before you walk in (Section~\ref{sec:allowed}).
+
+\begin{ftable}{Resets, from mildest to strongest.\label{tab:resets}}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}L{5.2cm}Y@{}}
+\toprule
+\thd{Action} & \thd{Keys} & \thd{Effect}\\
+\midrule
+Defaults & \snd{MEM} \mi{7:Reset\dots} \mi{2:Defaults\dots} \mi{2:Reset} & MODE, FORMAT and WINDOW return to factory settings. Lists, programs and functions stay.\\
+RAM reset & \snd{MEM} \mi{7:Reset\dots} \mi{1:All RAM\dots} \mi{2:Reset} & Everything in RAM is deleted: lists, functions, unarchived programs, settings. Archived items and groups stay.\\
+Reset button & Paper clip in the hole on the back, about 2 seconds & Restarts a frozen calculator and clears RAM.\\
+Archive reset & \snd{MEM} \mi{7:Reset\dots} \kr{} \tab{ARCHIVE} \mi{1:Vars\dots} \mi{2:Reset} & Archived variables, programs and groups are deleted as well. Do this only when a supervisor requires it.\\
+Press-to-Test & With the calculator off, hold \kl, \kr{} and \key{ON} together, release, then choose \scrtext{OK} & Exam mode. See below.\\
+\bottomrule
+\end{tabularx}
+\end{ftable}
+
+\begin{screens}[0.31\linewidth]{Resets.\label{fig:resets}}
+\shot{reset-menu}{\snd{MEM} \mi{7:Reset\dots}. The three tabs are the three strengths of reset.}\shotsep
+\shot{mode-factory}{\key{MODE} after a reset: Stat Diagnostics is \scrtext{OFF} again.}
+\end{screens}
+
+\subsubsection{What Press-to-Test does}
+
+Press-to-Test could not be reproduced on the emulator, so this part follows Texas Instruments' own
+description. [S8]
+\begin{itemize}
+\item Apps, programs, and picture and image variables are \textbf{disabled, not deleted}. Pressing \key{APPS} or \key{PRGM}
+      shows that they are disabled, and they come back when the calculator leaves test mode.
+\item \textbf{All other variables in RAM and in the archive are deleted}: lists, stored functions, window settings, and anything
+      you archived that is not a program. Assume a group is lost too.
+\item The status bar is blue for as long as the calculator is in test mode.
+\item The \scrtext{RESET OPTIONS} screen starts with \scrtext{ANGLE: DEGREE}, \scrtext{STAT DIAGNOSTICS: ON}, and
+      \scrtext{logBASE} and \scrtext{$\Sigma$(} disabled. Each can be changed with the cursor and \kenter{} before choosing \scrtext{OK}.
+\item To leave test mode, send or receive any file. Link two calculators with a USB cable and use
+      \snd{LINK}, or connect to TI Connect CE and choose \textsf{Actions > Quit Exam Mode on Connected CE Calculators}.
+      Leave test mode soon after the exam: TI notes that it saves battery.
+\end{itemize}
+
+\begin{trap}[Trap: test mode sets DEGREE]
+After Press-to-Test with the default options the calculator is in \scrtext{DEGREE} mode. For a calculus paper,
+press \key{MODE} and select \scrtext{RADIAN} before you answer anything. The status bar shows which one you are in.
+\end{trap}
+
+\begin{workflow}[label=wf:restore]{The 60-second restore after any reset}
+\begin{steps}
+\item \key{MODE}: \scrtext{RADIAN} (or the unit the paper needs) and \scrtext{STAT DIAGNOSTICS: ON}. Check \scrtext{STAT WIZARDS: ON}.
+\item \snd{FORMAT}: glance down the screen. It should match Figure~\ref{fig:setup}.
+\item \key{STAT} \mi{5:SetUpEditor} \kenter, so that the list editor shows \Lone{} to L\textsubscript{6}.
+\item \key{Y=}: nothing should be left over. \snd{STAT PLOT}: all three plots \scrtext{Off}.
+\item If programs are allowed and were lost, ungroup your kit (Workflow~\ref{wf:group}) or send them again from TI Connect CE.
+\end{steps}
+\end{workflow}
+
+\Needspace{0.32\textheight}
+\subsection{Keyboard shortcuts and Catalog tricks}\label{sec:shortcuts}
+
+\begin{screens}{Three ways to find a command without hunting through menus.\label{fig:shortcuts}}
+\shot{f2-menu}{\alp{F2} opens the \scrtext{FUNC} shortcut menu: the derivative and integral templates, \scrtext{nPr}, \scrtext{nCr} and factorial.}\shotsep
+\shot{catalog-n}{\snd{CATALOG} then the \key{LOG} key (letter N) jumps to the commands that start with N.}\shotsep
+\shot{yeq-four}{Templates work in the \key{Y=} editor too. \Ytwo{} is the derivative of \Yone, \Ythree{} an antiderivative, \Yfour{} the second derivative.}
+\end{screens}
+
+{\tablefont
+\begin{longtable}{@{}L{4.3cm}L{12.0cm}@{}}
+\toprule
+\thd{Keys} & \thd{What they do}\\
+\midrule
+\endhead
+\alp{F1}\ \alp{F2}\ \alp{F3}\ \alp{F4} & Shortcut menus \scrtext{FRAC}, \scrtext{FUNC}, \scrtext{MTRX} and \scrtext{YVAR}. They work on the home screen, in \key{Y=} and inside wizards. \alp{F4} is the quick way to type \Yone.\\
+\key{+} on a menu item & Catalog Help: the argument list for that command, with \scrtext{PASTE}. It works in \key{MATH}, \snd{DISTR}, \key{STAT} and the Catalog.\\
+\snd{CATALOG}, then a letter key & Every command in alphabetical order. The keypad is already in alpha mode, so press the letter key alone to jump.\\
+\ku{} from the top of a menu & Goes to the last item. Often the fastest route to \scrtext{ZoomFit} or \scrtext{Numeric Solver}.\\
+\ku{} on the home screen, \kenter & Scrolls back through earlier entries and answers and pastes the highlighted one into the current line.\\
+\snd{ENTRY} & Recalls the previous entry for editing. Press it again for the one before.\\
+\snd{ANS} & The last answer. Starting a line with an operation key inserts \scrtext{Ans} automatically.\\
+\ksto{} then \kal{} and a letter & Stores a value, for example \scrtext{Ans$\rightarrow$A}. Use it for intersection points and other values you need to full precision later.\\
+\snd{RCL}, then a name & Pastes the \emph{contents} of a variable or function into the line you are editing.\\
+\Yone\typ{(3)} on the home screen & Evaluates the stored function at $x=3$. \Yone\typ{(\{1,2,3\})} gives a list of values.\\
+\key{TRACE}, a number, \kenter & Jumps the trace cursor to that $x$-value. \ku{} and \kd{} change curve.\\
+\snd{EE} & Types the \scrtext{\EE} of scientific notation. \kneg\,\typ{1}\,\snd{EE}\,\typ{99} is the stand-in for $-\infty$ in distribution commands.\\
+\kneg{} versus \key{--} & Negative sign versus subtraction. Mixing them up is the commonest cause of \scrtext{ERROR: SYNTAX}.\\
+\knd{} \ku{} and \knd{} \kd & Screen brighter and screen dimmer.\\
+\kal{} \ku{} and \kal{} \kd & Page up and page down in the list editor, the table, the program editor and long menus.\\
+\snd{INS} & Insert mode. In the list editor and the program editor it makes room for a new entry or line.\\
+\snd{QUIT} & Leaves any menu, editor or wizard and returns to the home screen.\\
+\key{ON} & Interrupts a calculation, graph or program that is taking too long.\\
+\bottomrule
+\end{longtable}}
